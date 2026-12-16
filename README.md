@@ -1,8 +1,8 @@
 <div align="center">
   <img src="images/logo.png" alt="KeepDriveNeo Logo" width="110" />
   <h1>KeepDriveNeo</h1>
-  <p><strong>Phần mềm quản lý & chuyển dữ liệu Google Drive / Đa Cloud cho Windows</strong><br />
-  <em>Resilient Windows Google Drive & Multi-Cloud Transfer Manager — Air Explorer Alternative</em></p>
+  <p><strong>Phần mềm quản lý & chuyển dữ liệu Google Drive / Đa Cloud cho Windows & macOS</strong><br />
+  <em>Resilient Windows & macOS Google Drive & Multi-Cloud Transfer Manager — Air Explorer Alternative</em></p>
   <p><sub>🇻🇳 Tự lưu tiến độ từng file • Chống mất tác vụ khi mất điện • Chuyển trực tiếp Server-Side 0 tốn mạng • Song ngữ Việt / Anh<br />
   🇬🇧 Per-file SQLite WAL crash recovery • Byte-level resume • Zero-bandwidth Google Server-Side Copy • Bilingual VI / EN</sub></p>
 
@@ -14,15 +14,23 @@
       <img src="https://img.shields.io/github/downloads/cuongneo/KeepDriveNeo/total?label=Downloads&color=16a34a&style=for-the-badge" alt="Total Downloads" />
     </a>
     <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0284c7?style=for-the-badge&logo=windows" alt="Windows 10/11" />
+    <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%26%20Intel-111827?style=for-the-badge&logo=apple" alt="macOS Apple Silicon & Intel" />
     <img src="https://img.shields.io/badge/Core-rclone%20v1.76.1-7c3aed?style=for-the-badge" alt="rclone v1.76.1" />
     <img src="https://img.shields.io/badge/Language-VI%20%7C%20EN-f59e0b?style=for-the-badge" alt="Bilingual VI / EN" />
   </p>
 
   <h3>
     <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest">
-      ⬇️ TẢI XUỐNG / DOWNLOAD KEEPDRIVENEO v3.2.1 (.EXE)
+      ⬇️ TẢI XUỐNG / DOWNLOAD KEEPDRIVENEO v3.2.1 (WINDOWS &amp; MACOS)
     </a>
   </h3>
+  <p>
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.2.1/KeepDriveNeo_Setup_v3.2.1.exe"><strong>💻 Windows 10/11 (.exe)</strong></a>
+    &nbsp;•&nbsp;
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.2.1/KeepDriveNeo_v3.2.1_macOS_AppleSilicon.dmg"><strong>🍎 macOS Apple Silicon M1–M4 (.dmg)</strong></a>
+    &nbsp;•&nbsp;
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.2.1/KeepDriveNeo_v3.2.1_macOS_Intel.dmg"><strong>🍎 macOS Intel (.dmg)</strong></a>
+  </p>
   <p><sub>Miễn phí (Free) • Cài đặt 1 chạm (1-Click Setup) • Không quảng cáo (No Ads) • Chuyển ngôn ngữ 🇻🇳 VI / 🇬🇧 EN ngay trên ứng dụng</sub></p>
 
   <p><a href="#-tiếng-việt">🇻🇳 Xem hướng dẫn Tiếng Việt</a> &nbsp;•&nbsp; <a href="#-english">🇬🇧 Read in English</a></p>
@@ -52,10 +60,10 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 | **⏳ Tự nhận hạn mức 750GB/ngày** | Tự động tạm dừng thông minh khi chạm mốc 750GB/ngày của Google, đếm ngược và tự chạy tiếp sau 24 giờ. |
 | **🧰 Đa Cloud & Bộ Công cụ Pro** | Google Drive, Shared Drive, OneDrive, Dropbox, MEGA, WebDAV, SFTP, Két mã hóa AES-256 (Crypt), So sánh 2 bên, Đồng bộ 2 chiều, Tìm file trùng, Kiểm tra MD5, Đặt lịch, Tắt máy khi xong, Báo về Telegram/Discord, Khóa mã PIN. |
 
-### Cài đặt nhanh (Windows 10 / 11)
-1. Tải file `KeepDriveNeo_Setup_v3.2.1.exe` tại **[Releases](https://github.com/cuongneo/KeepDriveNeo/releases/latest)**.
-2. Mở file để cài đặt (nếu Windows SmartScreen hiện bảng xanh *"Windows protected your PC"*, bấm **More info** → **Run anyway**).
-3. **Mẹo chuyển Drive ↔ Drive 0 tốn mạng:** Chia sẻ (Share) thư mục nguồn từ Drive A sang email Drive B với quyền **Người xem (Viewer)** — KeepDriveNeo sẽ tự động chạy trên máy chủ Google (`⚡ Máy chủ Google (0 tốn mạng)`).
+### Cài đặt nhanh (Windows & macOS)
+- **💻 Windows 10 / 11:** Tải `KeepDriveNeo_Setup_v3.2.1.exe` tại **[Releases](https://github.com/cuongneo/KeepDriveNeo/releases/latest)** và mở cài đặt (nếu Windows SmartScreen hiện bảng xanh *"Windows protected your PC"*, bấm **More info** → **Run anyway**).
+- **🍎 macOS (Chip M1–M4 & Intel):** Tải đúng bản `.dmg` cho máy Mac, mở kéo `KeepDriveNeo` vào **Applications**. Nếu macOS báo nhà phát triển chưa xác định, mở Terminal chạy 1 dòng `xattr -cr /Applications/KeepDriveNeo.app` rồi mở bình thường.
+- **⚡ Mẹo chuyển Drive ↔ Drive 0 tốn mạng:** Chia sẻ (Share) thư mục nguồn từ Drive A sang email Drive B với quyền **Người xem (Viewer)** — KeepDriveNeo sẽ tự động chạy trên máy chủ Google (`⚡ Máy chủ Google (0 tốn mạng)`).
 
 ---
 
@@ -71,10 +79,10 @@ Tired of losing your entire transfer queue when Windows crashes or loses power m
 - **⏳ Smart 750GB/Day Quota Handling:** Automatically detects Google's daily upload limit, pauses safely, and auto-resumes after 24 hours.
 - **🧰 Multi-Cloud & Built-in Pro Tools:** Supports Google Drive, Shared Drives, OneDrive, Dropbox, MEGA, WebDAV, SFTP, and AES-256 Crypt vaults — plus Two-Way Sync, MD5 Verify, Duplicate Finder, TreeSize Folder Analyzer, Auto-Watch Hot Folders, Quick Preview (`Space`), PIN Lock, and Telegram/Discord notifications.
 
-### Quick Install (Windows 10 / 11 64-bit)
-1. Download `KeepDriveNeo_Setup_v3.2.1.exe` from **[Latest Release](https://github.com/cuongneo/KeepDriveNeo/releases/latest)**.
-2. Run the installer. If Windows SmartScreen appears (unsigned freeware), click **More info** → **Run anyway**.
-3. Click **`🇻🇳 VI`** in the top-right corner to switch the UI to **`🇬🇧 EN`** instantly.
+### Quick Install (Windows & macOS)
+- **💻 Windows 10 / 11 (64-bit):** Download `KeepDriveNeo_Setup_v3.2.1.exe` from **[Latest Release](https://github.com/cuongneo/KeepDriveNeo/releases/latest)**. If Windows SmartScreen appears, click **More info** → **Run anyway**.
+- **🍎 macOS (Apple Silicon & Intel):** Download the matching `.dmg`, drag `KeepDriveNeo` into **Applications**. If macOS Gatekeeper blocks unsigned apps, run `xattr -cr /Applications/KeepDriveNeo.app` in Terminal once.
+- **🌐 Switch to English:** Click **`🇻🇳 VI`** in the top-right corner to switch the entire UI to **`🇬🇧 EN`** instantly.
 
 ---
 
