@@ -20,7 +20,7 @@
 
   <h3>
     <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest">
-      ⬇️ TẢI XUỐNG / DOWNLOAD KEEPDRIVENEO v3.2.0 (.EXE)
+      ⬇️ TẢI XUỐNG / DOWNLOAD KEEPDRIVENEO v3.2.1 (.EXE)
     </a>
   </h3>
   <p><sub>Miễn phí (Free) • Cài đặt 1 chạm (1-Click Setup) • Không quảng cáo (No Ads) • Chuyển ngôn ngữ 🇻🇳 VI / 🇬🇧 EN ngay trên ứng dụng</sub></p>
@@ -45,7 +45,7 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 
 | Tính năng nổi bật | Chi tiết |
 | :--- | :--- |
-| **🌐 Song ngữ Việt / Anh 1 chạm (Mới v3.2.0)** | Nút **`🇻🇳 VI / 🇬🇧 EN`** ngay trên thanh tiêu đề, chuyển toàn bộ giao diện tức thì không cần khởi động lại app. |
+| **🌐 Song ngữ Việt / Anh 100% hoàn thiện (Mới v3.2.1)** | Nút **`🇻🇳 VI / 🇬🇧 EN`** ngay trên thanh tiêu đề, chuyển toàn bộ 100% giao diện, modal, công cụ Pro và hộp thoại tức thì không cần khởi động lại app. |
 | **🛡️ Chống mất tác vụ khi mất điện** | Toàn bộ hàng đợi và trạng thái **từng file** được lưu tức thì vào cơ sở dữ liệu nội bộ (SQLite WAL). Mở lại máy bấm **Tiếp tục tất cả** chạy tiếp ngay chỗ dở dang. |
 | **⚡ Tải nối tiếp từng khối (Byte-level Resume)** | File dung lượng lớn (vài chục GB) bị rớt mạng ở 85% sẽ nối tiếp từ 85%, không phải tải lại từ 0%. |
 | **☁️ Chuyển Drive ↔ Drive 0 tốn mạng** | Hỗ trợ chuyển trực tiếp giữa hai máy chủ Google (**Server-Side Copy**), không đi qua đường truyền mạng nhà bạn. |
@@ -53,7 +53,7 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 | **🧰 Đa Cloud & Bộ Công cụ Pro** | Google Drive, Shared Drive, OneDrive, Dropbox, MEGA, WebDAV, SFTP, Két mã hóa AES-256 (Crypt), So sánh 2 bên, Đồng bộ 2 chiều, Tìm file trùng, Kiểm tra MD5, Đặt lịch, Tắt máy khi xong, Báo về Telegram/Discord, Khóa mã PIN. |
 
 ### Cài đặt nhanh (Windows 10 / 11)
-1. Tải file `KeepDriveNeo_Setup_v3.2.0.exe` tại **[Releases](https://github.com/cuongneo/KeepDriveNeo/releases/latest)**.
+1. Tải file `KeepDriveNeo_Setup_v3.2.1.exe` tại **[Releases](https://github.com/cuongneo/KeepDriveNeo/releases/latest)**.
 2. Mở file để cài đặt (nếu Windows SmartScreen hiện bảng xanh *"Windows protected your PC"*, bấm **More info** → **Run anyway**).
 3. **Mẹo chuyển Drive ↔ Drive 0 tốn mạng:** Chia sẻ (Share) thư mục nguồn từ Drive A sang email Drive B với quyền **Người xem (Viewer)** — KeepDriveNeo sẽ tự động chạy trên máy chủ Google (`⚡ Máy chủ Google (0 tốn mạng)`).
 
@@ -64,7 +64,7 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 
 Tired of losing your entire transfer queue when Windows crashes or loses power mid-transfer? **KeepDriveNeo** is a modern, free Windows alternative to Air Explorer built on top of `rclone v1.76.1`:
 
-- **🌐 Instant Bilingual UI (New in v3.2.0):** Switch between **Vietnamese (`🇻🇳 VI`)** and **English (`🇬🇧 EN`)** in 1 click directly from the top bar.
+- **🌐 100% Bilingual UI (Complete in v3.2.1):** Switch every screen, modal, Pro tool, toast, and dialog between **Vietnamese (`🇻🇳 VI`)** and **English (`🇬🇧 EN`)** in 1 click directly from the top bar.
 - **🛡️ Crash-Proof Per-File Persistence (SQLite WAL):** Every file's progress is saved immediately. Reopen the app after a power outage and click **Resume All** to continue right where it stopped.
 - **⚡ Byte-Level Resumable Transfers:** Resume huge files (10GB–100GB+) across network drops without restarting from 0%.
 - **☁️ Zero-Bandwidth Google Server-Side Copy:** Share the source folder from Drive A to Drive B as *Viewer* and transfer directly between Google servers without using your local bandwidth.
@@ -72,7 +72,7 @@ Tired of losing your entire transfer queue when Windows crashes or loses power m
 - **🧰 Multi-Cloud & Built-in Pro Tools:** Supports Google Drive, Shared Drives, OneDrive, Dropbox, MEGA, WebDAV, SFTP, and AES-256 Crypt vaults — plus Two-Way Sync, MD5 Verify, Duplicate Finder, TreeSize Folder Analyzer, Auto-Watch Hot Folders, Quick Preview (`Space`), PIN Lock, and Telegram/Discord notifications.
 
 ### Quick Install (Windows 10 / 11 64-bit)
-1. Download `KeepDriveNeo_Setup_v3.2.0.exe` from **[Latest Release](https://github.com/cuongneo/KeepDriveNeo/releases/latest)**.
+1. Download `KeepDriveNeo_Setup_v3.2.1.exe` from **[Latest Release](https://github.com/cuongneo/KeepDriveNeo/releases/latest)**.
 2. Run the installer. If Windows SmartScreen appears (unsigned freeware), click **More info** → **Run anyway**.
 3. Click **`🇻🇳 VI`** in the top-right corner to switch the UI to **`🇬🇧 EN`** instantly.
 
