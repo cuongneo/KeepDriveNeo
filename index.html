@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeepDriveNeo v3.2.1 — Chuyển Google Drive & Đa Cloud cho Windows & macOS (Miễn phí)</title>
+  <meta name="description" content="KeepDriveNeo v3.2.1 — Phần mềm miễn phí thay thế Air Explorer cho Windows & macOS. Tự lưu tiến độ từng file chống mất điện, chuyển giữa 2 Google Drive 0 tốn mạng, song ngữ Việt / Anh." />
+  <meta property="og:title" content="KeepDriveNeo v3.2.1 — Chuyển Google Drive Không Lo Mất Điện (Windows & macOS)" />
+  <meta property="og:description" content="Thay thế Air Explorer miễn phí: tự lưu từng file SQLite WAL chống mất điện, tải nối tiếp file nặng, chuyển Google Drive Server-Side 0 tốn mạng, song ngữ Việt / Anh." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/cuongneo/KeepDriveNeo/main/images/cover-keepdriveneo-v3-2.png" />
+  <meta property="og:url" content="https://keepdriveneo.cuongthethoi.com/" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-2: #0d1424;
+      --card: rgba(17, 25, 44, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-dark: #2563eb;
+      --green: #10b981;
+      --gold: #f59e0b;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #172554 0%, #070b14 45%, #050811 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; color: #fff; font-weight: 800; font-size: 18px; }
+    .brand:hover { text-decoration: none; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 4px 16px rgba(59,130,246,0.35); }
+    .brand small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: #cbd5e1; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 11px; font-weight: 700; font-size: 14px;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.18s ease; text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; box-shadow: 0 8px 24px rgba(37,99,235,0.35); }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-dark { background: #1e293b; color: #f8fafc; border-color: rgba(148,163,184,0.28); }
+    .btn-dark:hover { background: #273549; border-color: rgba(148,163,184,0.5); }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: #e2e8f0; border-color: var(--border); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 9px; }
+
+    /* Hero */
+    .hero { padding: 64px 0 44px; text-align: center; }
+    .pill-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24; font-size: 13px; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.15; font-weight: 900; letter-spacing: -0.8px;
+      max-width: 900px; margin: 0 auto 16px;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, #60a5fa, #34d399, #fbbf24);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      font-size: clamp(16px, 2vw, 19px); color: #cbd5e1;
+      max-width: 740px; margin: 0 auto 28px;
+    }
+    .dl-group {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 16px;
+    }
+    .dl-btn { padding: 13px 22px; font-size: 15px; border-radius: 13px; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+      font-size: 13px; color: var(--muted); margin-bottom: 36px;
+    }
+    .hero-preview {
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      background: #0b1120; cursor: zoom-in;
+    }
+    .hero-preview img { display: block; width: 100%; height: auto; }
+
+    /* Sections */
+    section { padding: 54px 0; }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+    .sec-head h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 15.5px; }
+
+    /* Feature Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: rgba(96, 165, 250, 0.45); transform: translateY(-2px); }
+    .card-ico { font-size: 26px; margin-bottom: 10px; }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 14px; color: #cbd5e1; }
+
+    /* Compare Table */
+    .table-wrap {
+      overflow-x: auto; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--card);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: rgba(30, 41, 59, 0.75); color: #f8fafc; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    td.win { color: #86efac; font-weight: 600; }
+
+    /* Screenshots */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .shot-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; cursor: zoom-in;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .shot-card:hover { transform: translateY(-3px); border-color: rgba(96, 165, 250, 0.5); }
+    .shot-card img { display: block; width: 100%; height: auto; }
+    .shot-cap { padding: 14px 16px; font-size: 14px; font-weight: 600; color: #e2e8f0; }
+
+    /* Install & Tips */
+    .install-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .install-box h3 { font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .install-box ul { padding-left: 20px; color: #cbd5e1; font-size: 14.5px; }
+    .install-box li { margin-bottom: 8px; }
+    code {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(148,163,184,0.22);
+      padding: 2px 7px; border-radius: 6px; font-family: Consolas, monospace; font-size: 0.9em; color: #93c5fd;
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details.faq {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 20px;
+    }
+    details.faq summary { font-weight: 700; cursor: pointer; font-size: 15.5px; color: #fff; }
+    details.faq p { margin-top: 10px; color: #cbd5e1; font-size: 14.5px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 34px 0; margin-top: 24px;
+      text-align: center; color: var(--muted); font-size: 14px;
+    }
+    footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 10px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.88);
+      display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; box-shadow: 0 20px 60px #000; }
+
+    @media (max-width: 860px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img src="images/logo.png" alt="KeepDriveNeo" />
+        <div>
+          KeepDriveNeo
+          <small>v3.2.1 · Windows &amp; macOS</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-vi="Tính năng" data-en="Features">Tính năng</a>
+        <a href="#compare" data-vi="So sánh" data-en="Compare">So sánh</a>
+        <a href="#screenshots" data-vi="Giao diện" data-en="Screenshots">Giao diện</a>
+        <a href="#install" data-vi="Cài đặt" data-en="Install">Cài đặt</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" id="langBtn" type="button">🇻🇳 VI</button>
+        <a class="btn btn-primary btn-sm" href="#download" data-vi="⬇️ Tải miễn phí" data-en="⬇️ Free Download">⬇️ Tải miễn phí</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="pill-badge" data-vi="✨ PHIÊN BẢN v3.2.1 · MIỄN PHÍ CHO WINDOWS & MACOS" data-en="✨ VERSION v3.2.1 · FREE FOR WINDOWS & MACOS">✨ PHIÊN BẢN v3.2.1 · MIỄN PHÍ CHO WINDOWS &amp; MACOS</div>
+        <h1 data-vi='Chuyển Google Drive &amp; Đa Cloud <span class="grad">Không Lo Mất Điện</span>' data-en='Transfer Google Drive &amp; Multi-Cloud <span class="grad">Without Losing Progress</span>'>
+          Chuyển Google Drive &amp; Đa Cloud <span class="grad">Không Lo Mất Điện</span>
+        </h1>
+        <p class="lead" data-vi="Phần mềm thay thế Air Explorer gọn mượt: tự lưu tiến độ từng file vào SQLite WAL, nối tiếp file nặng hàng chục GB, chuyển giữa 2 Google Drive trực tiếp trên máy chủ Google (0 tốn mạng) và song ngữ Việt / Anh 1 chạm." data-en="A resilient Air Explorer alternative: per-file SQLite WAL crash recovery, byte-level resume for huge files, zero-bandwidth Google Server-Side Copy, and 1-click Vietnamese / English UI.">
+          Phần mềm thay thế Air Explorer gọn mượt: tự lưu tiến độ từng file vào SQLite WAL, nối tiếp file nặng hàng chục GB, chuyển giữa 2 Google Drive trực tiếp trên máy chủ Google (0 tốn mạng) và song ngữ Việt / Anh 1 chạm.
+        </p>
+
+        <div class="dl-group" id="download">
+          <a class="btn btn-primary dl-btn" href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.2.1/KeepDriveNeo_Setup_v3.2.1.exe">
+            💻 <span data-vi="Tải bản Windows 10/11 (.EXE · 55 MB)" data-en="Download Windows 10/11 (.EXE · 55 MB)">Tải bản Windows 10/11 (.EXE · 55 MB)</span>
+          </a>
+          <a class="btn btn-dark dl-btn" href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.2.1/KeepDriveNeo_v3.2.1_macOS_AppleSilicon.dmg">
+            🍎 <span data-vi="macOS Chip M1–M4 (.DMG · 50 MB)" data-en="macOS Apple Silicon M1–M4 (.DMG · 50 MB)">macOS Chip M1–M4 (.DMG · 50 MB)</span>
+          </a>
+          <a class="btn btn-dark dl-btn" href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.2.1/KeepDriveNeo_v3.2.1_macOS_Intel.dmg">
+            🍎 <span data-vi="macOS Chip Intel (.DMG · 55 MB)" data-en="macOS Intel (.DMG · 55 MB)">macOS Chip Intel (.DMG · 55 MB)</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span data-vi="✅ Miễn phí 100%, không quảng cáo" data-en="✅ 100% Free, No Ads">✅ Miễn phí 100%, không quảng cáo</span>
+          <span data-vi="⚡ Lõi rclone v1.76.1 (MIT)" data-en="⚡ Powered by rclone v1.76.1 (MIT)">⚡ Lõi rclone v1.76.1 (MIT)</span>
+          <span data-vi="🌐 Song ngữ Việt / Anh" data-en="🌐 Bilingual VI / EN">🌐 Song ngữ Việt / Anh</span>
+          <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest" target="_blank" rel="noopener">GitHub Releases ↗</a>
+        </div>
+
+        <div class="hero-preview" onclick="openLightbox('images/01_main_dual_pane.png')">
+          <img src="images/01_main_dual_pane.png" alt="KeepDriveNeo v3.2.1 Main Interface" />
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-vi="6 Lý do người dùng chọn KeepDriveNeo" data-en="6 Reasons Users Choose KeepDriveNeo">6 Lý do người dùng chọn KeepDriveNeo</h2>
+          <p data-vi="Được xây dựng từ chính trải nghiệm thực tế khi chuyển hàng trăm GB và hàng chục nghìn file Google Drive mỗi ngày." data-en="Built from real-world workflows moving hundreds of GBs and tens of thousands of Google Drive files daily.">
+            Được xây dựng từ chính trải nghiệm thực tế khi chuyển hàng trăm GB và hàng chục nghìn file Google Drive mỗi ngày.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-ico">🛡️</div>
+            <h3 data-vi="Chống mất tác vụ khi mất điện" data-en="Crash-Proof Per-File Persistence">Chống mất tác vụ khi mất điện</h3>
+            <p data-vi="Lưu trạng thái từng file vào SQLite WAL. Mất điện hay tắt máy đột ngột, mở lại bấm 1 nút Tiếp tục tất cả chạy tiếp đúng chỗ dở." data-en="Saves every file's status to SQLite WAL. After any outage or crash, reopen and click Resume All to pick up right where it stopped.">
+              Lưu trạng thái từng file vào SQLite WAL. Mất điện hay tắt máy đột ngột, mở lại bấm 1 nút Tiếp tục tất cả chạy tiếp đúng chỗ dở.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-ico">☁️</div>
+            <h3 data-vi="Chuyển Drive ↔ Drive 0 tốn mạng" data-en="Zero-Bandwidth Server-Side Copy">Chuyển Drive ↔ Drive 0 tốn mạng</h3>
+            <p data-vi="Tự động chạy Server-Side Copy trực tiếp giữa hai máy chủ Google khi chia sẻ quyền Người xem, siêu nhanh và không ngốn băng thông nhà." data-en="Transfers directly between Google servers when shared as Viewer — blazing fast with zero local internet bandwidth used.">
+              Tự động chạy Server-Side Copy trực tiếp giữa hai máy chủ Google khi chia sẻ quyền Người xem, siêu nhanh và không ngốn băng thông nhà.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-ico">⚡</div>
+            <h3 data-vi="Nối tiếp file nặng (Byte-level Resume)" data-en="Byte-Level Resumable Uploads">Nối tiếp file nặng (Byte-level Resume)</h3>
+            <p data-vi="File video 4K hoặc file nén vài chục GB bị rớt mạng ở 85% sẽ nối tiếp từ 85%, không bao giờ phải tải lại từ 0%." data-en="Huge 10GB–100GB+ files interrupted at 85% resume right from 85% instead of restarting from scratch.">
+              File video 4K hoặc file nén vài chục GB bị rớt mạng ở 85% sẽ nối tiếp từ 85%, không bao giờ phải tải lại từ 0%.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-ico">⏳</div>
+            <h3 data-vi="Tự xử lý hạn mức 750GB/ngày" data-en="Smart 750GB/Day Quota Handling">Tự xử lý hạn mức 750GB/ngày</h3>
+            <p data-vi="Tự phát hiện tài khoản chạm mốc tải lên 750GB/ngày của Google, tạm dừng an toàn, đếm ngược và tự động chạy tiếp sau 24h." data-en="Automatically detects Google's 750GB daily upload limit, pauses safely, counts down, and resumes automatically after 24h.">
+              Tự phát hiện tài khoản chạm mốc tải lên 750GB/ngày của Google, tạm dừng an toàn, đếm ngược và tự động chạy tiếp sau 24h.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-ico">🌐</div>
+            <h3 data-vi="Đa Cloud & Két mã hóa AES-256" data-en="Multi-Cloud & AES-256 Crypt Vault">Đa Cloud &amp; Két mã hóa AES-256</h3>
+            <p data-vi="Hỗ trợ Google Drive, Shared Drive, OneDrive, Dropbox, MEGA, WebDAV, SFTP và Kho mã hóa Crypt ngay trong 1 cửa sổ." data-en="Manage Google Drive, Shared Drives, OneDrive, Dropbox, MEGA, WebDAV, SFTP, and AES-256 Crypt vaults in one app.">
+              Hỗ trợ Google Drive, Shared Drive, OneDrive, Dropbox, MEGA, WebDAV, SFTP và Kho mã hóa Crypt ngay trong 1 cửa sổ.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card-ico">🧰</div>
+            <h3 data-vi="13 Công cụ Pro miễn phí hoàn toàn" data-en="13 Built-in Pro Tools — All Free">13 Công cụ Pro miễn phí hoàn toàn</h3>
+            <p data-vi="So sánh 2 bên, Đồng bộ 2 chiều, Kiểm tra MD5, Tìm file trùng, TreeSize, Gắn ổ đĩa, Auto-Watch, Báo Telegram, Khóa PIN, Xem nhanh Space." data-en="Two-Way Sync, MD5 Verify, Duplicate Finder, TreeSize, Cloud Mount, Auto-Watch, Telegram Alerts, PIN Lock, Quick Preview (Space).">
+              So sánh 2 bên, Đồng bộ 2 chiều, Kiểm tra MD5, Tìm file trùng, TreeSize, Gắn ổ đĩa, Auto-Watch, Báo Telegram, Khóa PIN, Xem nhanh Space.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-vi="So sánh nhanh với Air Explorer (Bản Free)" data-en="Quick Comparison vs. Air Explorer (Free)">So sánh nhanh với Air Explorer (Bản Free)</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-vi="Tiêu chí" data-en="Feature">Tiêu chí</th>
+                <th data-vi="Air Explorer (Bản Free)" data-en="Air Explorer (Free)">Air Explorer (Bản Free)</th>
+                <th>KeepDriveNeo v3.2.1 (Free)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-vi="Mất điện / tắt máy đột ngột" data-en="Power outage / unexpected shutdown">Mất điện / tắt máy đột ngột</strong></td>
+                <td data-vi="Mất sạch danh sách tác vụ đang chạy" data-en="Transfer queue is lost">Mất sạch danh sách tác vụ đang chạy</td>
+                <td class="win" data-vi="Tự lưu từng file (SQLite WAL) — Bấm 1 nút chạy tiếp" data-en="Per-file SQLite WAL persistence — 1-click Resume All">Tự lưu từng file (SQLite WAL) — Bấm 1 nút chạy tiếp</td>
+              </tr>
+              <tr>
+                <td><strong data-vi="Chuyển Google Drive ↔ Drive" data-en="Google Drive ↔ Drive Copy">Chuyển Google Drive ↔ Drive</strong></td>
+                <td data-vi="Giới hạn luồng ở bản Free" data-en="Limited concurrent transfers on Free">Giới hạn luồng ở bản Free</td>
+                <td class="win" data-vi="Server-Side Copy 0 tốn mạng + Gợi ý chia sẻ tự động" data-en="Zero-bandwidth Server-Side Copy + Built-in Share guide">Server-Side Copy 0 tốn mạng + Gợi ý chia sẻ tự động</td>
+              </tr>
+              <tr>
+                <td><strong data-vi="Hạn mức 750GB/ngày" data-en="750GB/Day Upload Limit">Hạn mức 750GB/ngày</strong></td>
+                <td data-vi="Báo lỗi hàng loạt, phải tự canh chạy lại" data-en="Fails repeatedly; manual retry needed">Báo lỗi hàng loạt, phải tự canh chạy lại</td>
+                <td class="win" data-vi="Tự tạm dừng, đếm ngược & tự chạy tiếp sau 24h" data-en="Auto-pauses, counts down & auto-resumes after 24h">Tự tạm dừng, đếm ngược &amp; tự chạy tiếp sau 24h</td>
+              </tr>
+              <tr>
+                <td><strong data-vi="Công cụ Pro & Lịch đồng bộ" data-en="Pro Tools & Scheduling">Công cụ Pro &amp; Lịch đồng bộ</strong></td>
+                <td data-vi="Khóa ở gói Pro trả phí" data-en="Locked behind paid Pro license">Khóa ở gói Pro trả phí</td>
+                <td class="win" data-vi="Mở miễn phí toàn bộ (Windows & macOS)" data-en="100% Free on both Windows & macOS">Mở miễn phí toàn bộ (Windows &amp; macOS)</td>
+              </tr>
+              <tr>
+                <td><strong data-vi="Ngôn ngữ giao diện" data-en="Interface Language">Ngôn ngữ giao diện</strong></td>
+                <td data-vi="Chủ yếu tiếng Anh" data-en="English-first">Chủ yếu tiếng Anh</td>
+                <td class="win" data-vi="Song ngữ Việt / Anh 100% (chuyển 1 chạm)" data-en="100% Bilingual VI / EN (1-click toggle)">Song ngữ Việt / Anh 100% (chuyển 1 chạm)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-vi="Hình ảnh giao diện thực tế" data-en="Real Application Screenshots">Hình ảnh giao diện thực tế</h2>
+          <p data-vi="Bấm vào từng ảnh để xem phóng to sắc nét." data-en="Click any screenshot to zoom in full resolution.">Bấm vào từng ảnh để xem phóng to sắc nét.</p>
+        </div>
+        <div class="grid-2">
+          <div class="shot-card" onclick="openLightbox('images/01_main_dual_pane.png')">
+            <img src="images/01_main_dual_pane.png" loading="lazy" alt="Dual-Pane Explorer" />
+            <div class="shot-cap" data-vi="1. Giao diện chính 2 cửa sổ (Dark Mode) & Chuyển 0 tốn mạng" data-en="1. Dual-Pane Explorer (Dark Mode) & Server-Side Copy">1. Giao diện chính 2 cửa sổ (Dark Mode) &amp; Chuyển 0 tốn mạng</div>
+          </div>
+          <div class="shot-card" onclick="openLightbox('images/02_recovery_stats.png')">
+            <img src="images/02_recovery_stats.png" loading="lazy" alt="Crash Recovery & Analytics" />
+            <div class="shot-cap" data-vi="2. Phục hồi sau mất điện & Thống kê hạn mức 750GB/ngày" data-en="2. Crash Recovery Banner & 750GB/Day Analytics">2. Phục hồi sau mất điện &amp; Thống kê hạn mức 750GB/ngày</div>
+          </div>
+          <div class="shot-card" onclick="openLightbox('images/03_multicloud_pro.png')">
+            <img src="images/03_multicloud_pro.png" loading="lazy" alt="Multi-Cloud Dashboard" />
+            <div class="shot-cap" data-vi="3. Bảng điều khiển Đa Cloud & Bộ Công cụ Pro" data-en="3. Multi-Cloud Storage Dashboard & Pro Tools">3. Bảng điều khiển Đa Cloud &amp; Bộ Công cụ Pro</div>
+          </div>
+          <div class="shot-card" onclick="openLightbox('images/04_light_mode_preview.png')">
+            <img src="images/04_light_mode_preview.png" loading="lazy" alt="Light Mode & Quick Preview" />
+            <div class="shot-cap" data-vi="4. Chế độ Sáng (Light Mode), Menu chuột phải & Xem nhanh" data-en="4. Light Mode, Context Menu & Quick Preview (Space)">4. Chế độ Sáng (Light Mode), Menu chuột phải &amp; Xem nhanh</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-vi="Hướng dẫn cài đặt & Mẹo siêu tốc" data-en="Quick Install & Pro Tips">Hướng dẫn cài đặt &amp; Mẹo siêu tốc</h2>
+        </div>
+        <div class="grid-2">
+          <div class="install-box">
+            <h3>💻 <span data-vi="Cài đặt trên Windows 10 / 11" data-en="Install on Windows 10 / 11">Cài đặt trên Windows 10 / 11</span></h3>
+            <ul>
+              <li data-vi="Tải file <code>KeepDriveNeo_Setup_v3.2.1.exe</code> (55,3 MB) ở đầu trang." data-en="Download <code>KeepDriveNeo_Setup_v3.2.1.exe</code> (55.3 MB) above.">Tải file <code>KeepDriveNeo_Setup_v3.2.1.exe</code> (55,3 MB) ở đầu trang.</li>
+              <li data-vi='Nếu lần đầu Windows SmartScreen hiện bảng xanh <em>"Windows protected your PC"</em>, bấm <strong>More info</strong> → <strong>Run anyway</strong>.' data-en='If Windows SmartScreen appears (unsigned freeware), click <strong>More info</strong> → <strong>Run anyway</strong>.'>Nếu lần đầu Windows SmartScreen hiện bảng xanh <em>"Windows protected your PC"</em>, bấm <strong>More info</strong> → <strong>Run anyway</strong>.</li>
+              <li data-vi="Cài đặt mất 5 giây; khi cài đè nâng cấp, toàn bộ tài khoản & cấu hình cũ được giữ nguyên 100%." data-en="Installs in 5 seconds; upgrading preserves 100% of your existing accounts & settings.">Cài đặt mất 5 giây; khi cài đè nâng cấp, toàn bộ tài khoản &amp; cấu hình cũ được giữ nguyên 100%.</li>
+            </ul>
+          </div>
+          <div class="install-box">
+            <h3>🍎 <span data-vi="Cài đặt trên macOS (Apple Silicon & Intel)" data-en="Install on macOS (Apple Silicon & Intel)">Cài đặt trên macOS (Apple Silicon &amp; Intel)</span></h3>
+            <ul>
+              <li data-vi="Chọn đúng bản <code>.dmg</code> cho máy Mac Chip M1–M4 (Apple Silicon) hoặc Chip Intel." data-en="Download the matching <code>.dmg</code> for Apple Silicon (M1–M4) or Intel Mac.">Chọn đúng bản <code>.dmg</code> cho máy Mac Chip M1–M4 (Apple Silicon) hoặc Chip Intel.</li>
+              <li data-vi="Mở file <code>.dmg</code> rồi kéo biểu tượng <strong>KeepDriveNeo</strong> vào thư mục <strong>Applications</strong>." data-en="Open the <code>.dmg</code> and drag <strong>KeepDriveNeo</strong> into <strong>Applications</strong>.">Mở file <code>.dmg</code> rồi kéo biểu tượng <strong>KeepDriveNeo</strong> vào thư mục <strong>Applications</strong>.</li>
+              <li data-vi="Nếu macOS Gatekeeper báo ứng dụng chưa xác định, mở Terminal chạy 1 dòng: <code>xattr -cr /Applications/KeepDriveNeo.app</code> rồi mở dùng bình thường." data-en="If macOS Gatekeeper blocks unsigned apps, run once in Terminal: <code>xattr -cr /Applications/KeepDriveNeo.app</code>.">Nếu macOS Gatekeeper báo ứng dụng chưa xác định, mở Terminal chạy 1 dòng: <code>xattr -cr /Applications/KeepDriveNeo.app</code> rồi mở dùng bình thường.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-vi="Câu hỏi thường gặp (FAQ)" data-en="Frequently Asked Questions">Câu hỏi thường gặp (FAQ)</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq" open>
+            <summary data-vi="1. Dữ liệu và tài khoản Cloud của mình có đi qua máy chủ trung gian không?" data-en="1. Does my data pass through any third-party server?">1. Dữ liệu và tài khoản Cloud của mình có đi qua máy chủ trung gian không?</summary>
+            <p data-vi="Hoàn toàn không. KeepDriveNeo chạy 100% cục bộ trên máy tính Windows hoặc macOS của bạn, kết nối trực tiếp tới Google / Microsoft / Dropbox... bằng lõi nguồn mở uy tín rclone (MIT License)." data-en="Never. KeepDriveNeo runs 100% locally on your Windows or macOS machine, connecting directly to Google / Microsoft / Dropbox via open-source rclone (MIT License).">Hoàn toàn không. KeepDriveNeo chạy 100% cục bộ trên máy tính Windows hoặc macOS của bạn, kết nối trực tiếp tới Google / Microsoft / Dropbox... bằng lõi nguồn mở uy tín rclone (MIT License).</p>
+          </details>
+          <details class="faq">
+            <summary data-vi="2. Làm sao chuyển giữa 2 tài khoản Google Drive mà không tốn mạng nhà?" data-en="2. How do I transfer between two Google Drives with zero local bandwidth?">2. Làm sao chuyển giữa 2 tài khoản Google Drive mà không tốn mạng nhà?</summary>
+            <p data-vi="Mở Google Drive nguồn trên web → Chia sẻ (Share) thư mục cần chép sang email Google Drive đích với quyền Người xem (Viewer). KeepDriveNeo sẽ tự nhận diện và chạy trực tiếp trên máy chủ Google (hiện nhãn ⚡ Máy chủ Google — 0 tốn mạng)." data-en="Share the source folder from Drive A to Drive B's email with Viewer access. KeepDriveNeo automatically detects this and performs Google Server-Side Copy with zero local bandwidth.">Mở Google Drive nguồn trên web → Chia sẻ (Share) thư mục cần chép sang email Google Drive đích với quyền Người xem (Viewer). KeepDriveNeo sẽ tự nhận diện và chạy trực tiếp trên máy chủ Google (hiện nhãn ⚡ Máy chủ Google — 0 tốn mạng).</p>
+          </details>
+          <details class="faq">
+            <summary data-vi="3. Báo lỗi hoặc góp ý tính năng mới ở đâu?" data-en="3. Where can I report bugs or request features?">3. Báo lỗi hoặc góp ý tính năng mới ở đâu?</summary>
+            <p data-vi='Bạn có thể gửi góp ý trực tiếp tại <a href="https://github.com/cuongneo/KeepDriveNeo/issues" target="_blank" rel="noopener">GitHub Issues</a> hoặc ghé thăm blog <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener">cuongthethoi.com</a> của mình.' data-en='Open an issue on <a href="https://github.com/cuongneo/KeepDriveNeo/issues" target="_blank" rel="noopener">GitHub Issues</a> or visit <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener">cuongthethoi.com</a>.'>Bạn có thể gửi góp ý trực tiếp tại <a href="https://github.com/cuongneo/KeepDriveNeo/issues" target="_blank" rel="noopener">GitHub Issues</a> hoặc ghé thăm blog <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener">cuongthethoi.com</a> của mình.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="links">
+        <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener">🌐 Blog Cường ThếThôi</a>
+        <a href="https://github.com/cuongneo/KeepDriveNeo" target="_blank" rel="noopener">📦 GitHub KeepDriveNeo</a>
+        <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest" target="_blank" rel="noopener">⬇️ Releases v3.2.1</a>
+        <a href="https://github.com/cuongneo/KeepDriveNeo/issues" target="_blank" rel="noopener">💬 Báo lỗi / Góp ý</a>
+      </div>
+      <p>© 2026 KeepDriveNeo · Phát triển bởi <strong>NeoC</strong> (<a href="https://www.cuongthethoi.com">cuongthethoi.com</a>) · Sử dụng lõi <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> (MIT License)</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    let lang = localStorage.getItem("kdn_web_lang") === "en" ? "en" : "vi";
+    function applyWebLang(l) {
+      lang = l;
+      localStorage.setItem("kdn_web_lang", l);
+      document.documentElement.lang = l;
+      document.getElementById("langBtn").textContent = l === "en" ? "🇬🇧 EN" : "🇻🇳 VI";
+      document.querySelectorAll("[data-vi][data-en]").forEach((el) => {
+        el.innerHTML = el.getAttribute(l === "en" ? "data-en" : "data-vi");
+      });
+    }
+    document.getElementById("langBtn").addEventListener("click", () => applyWebLang(lang === "vi" ? "en" : "vi"));
+    applyWebLang(lang);
+  </script>
+</body>
+</html>
