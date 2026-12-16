@@ -6,13 +6,13 @@
 
   <p>
     <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest">
-      <img src="https://img.shields.io/github/v/release/cuongneo/KeepDriveNeo?label=Phiên%20bản&color=2563eb&style=for-the-badge" alt="Phiên bản mới nhất" />
+      <img src="https://img.shields.io/github/v/release/cuongneo/KeepDriveNeo?label=Release&color=2563eb&style=for-the-badge" alt="Phiên bản mới nhất" />
     </a>
     <a href="https://github.com/cuongneo/KeepDriveNeo/releases">
-      <img src="https://img.shields.io/github/downloads/cuongneo/KeepDriveNeo/total?label=Lượt%20tải&color=16a34a&style=for-the-badge" alt="Tổng lượt tải" />
+      <img src="https://img.shields.io/github/downloads/cuongneo/KeepDriveNeo/total?label=Downloads&color=16a34a&style=for-the-badge" alt="Tổng lượt tải" />
     </a>
     <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0284c7?style=for-the-badge&logo=windows" alt="Windows 10/11" />
-    <img src="https://img.shields.io/badge/Lõi-rclone%20v1.76.1-7c3aed?style=for-the-badge" alt="rclone v1.76.1" />
+    <img src="https://img.shields.io/badge/Core-rclone%20v1.76.1-7c3aed?style=for-the-badge" alt="rclone v1.76.1" />
   </p>
 
   <h3>
