@@ -8,15 +8,26 @@
 
   <p>
     <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest">
-      <img src="https://img.shields.io/github/v/release/cuongneo/KeepDriveNeo?label=Release&color=2563eb&style=for-the-badge" alt="Latest Release" />
+      <img src="https://img.shields.io/github/v/release/cuongneo/KeepDriveNeo?label=Release&color=2563eb&style=for-the-badge&v=322" alt="Latest Release" />
     </a>
     <a href="https://github.com/cuongneo/KeepDriveNeo/releases">
-      <img src="https://img.shields.io/github/downloads/cuongneo/KeepDriveNeo/total?label=Downloads&color=16a34a&style=for-the-badge" alt="Total Downloads" />
+      <img src="https://img.shields.io/github/downloads/cuongneo/KeepDriveNeo/total?label=Downloads&color=16a34a&style=for-the-badge&v=322" alt="Total Downloads" />
     </a>
-    <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0284c7?style=for-the-badge&logo=windows" alt="Windows 10/11" />
-    <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%26%20Intel-111827?style=for-the-badge&logo=apple" alt="macOS Apple Silicon & Intel" />
-    <img src="https://img.shields.io/badge/Core-rclone%20v1.76.1-7c3aed?style=for-the-badge" alt="rclone v1.76.1" />
-    <img src="https://img.shields.io/badge/Language-VI%20%7C%20EN-f59e0b?style=for-the-badge" alt="Bilingual VI / EN" />
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.2.2/KeepDriveNeo_Setup_v3.2.2.exe">
+      <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0284c7?style=for-the-badge&logo=windows" alt="Download Windows 10/11" />
+    </a>
+    <a href="https://keepdriveneo.cuongthethoi.com/#download">
+      <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%26%20Intel-111827?style=for-the-badge&logo=apple" alt="Download macOS Apple Silicon & Intel" />
+    </a>
+    <a href="https://rclone.org/">
+      <img src="https://img.shields.io/badge/Core-rclone%20v1.76.1-7c3aed?style=for-the-badge" alt="rclone v1.76.1" />
+    </a>
+    <a href="https://keepdriveneo.cuongthethoi.com/">
+      <img src="https://img.shields.io/badge/Language-VI%20%7C%20EN-f59e0b?style=for-the-badge" alt="Bilingual VI / EN" />
+    </a>
+    <a href="https://keepdriveneo.cuongthethoi.com/#support">
+      <img src="https://img.shields.io/badge/%E2%98%95%20Support-Donate%20%26%20Service-d97706?style=for-the-badge" alt="Support & Migration Service" />
+    </a>
   </p>
 
   <h3>
