@@ -8,10 +8,11 @@
   <meta name="keywords" content="KeepDriveNeo, thay thế Air Explorer, chuyển Google Drive không mất điện, Google Drive manager Windows macOS, rclone GUI, chuyển dữ liệu Google Drive sang Google Drive, OneDrive manager, Server-Side Copy" />
   <meta name="author" content="NeoC — cuongthethoi.com" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-  <meta name="theme-color" content="#060a14" />
+  <meta name="theme-color" content="#050811" />
   <link rel="canonical" href="https://keepdriveneo.cuongthethoi.com/" />
   <link rel="icon" type="image/png" href="images/logo.png" />
   <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="preload" as="image" href="images/01_main_dual_pane.png" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:site_name" content="KeepDriveNeo" />
@@ -37,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Structured Data: SoftwareApplication & FAQPage -->
+  <!-- Structured Data: SoftwareApplication, HowTo & FAQPage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,6 +65,27 @@
           "name": "NeoC",
           "url": "https://www.cuongthethoi.com/"
         }
+      },
+      {
+        "@type": "HowTo",
+        "name": "Cách cài đặt và chuyển Google Drive bằng KeepDriveNeo",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "name": "Tải và cài đặt trong 5 giây",
+            "text": "Tải bộ cài Windows (.exe) hoặc macOS (.dmg) miễn phí từ trang chủ KeepDriveNeo."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Kết nối tài khoản Cloud trực tiếp",
+            "text": "Bấm Thêm tài khoản và đăng nhập Google Drive, Shared Drive, OneDrive hoặc Dropbox ngay trên máy bạn."
+          },
+          {
+            "@type": "HowToStep",
+            "name": "Sao chép hoặc đồng bộ không lo mất điện",
+            "text": "Chọn thư mục Trái sang Phải rồi bấm Sao chép hoặc Đồng bộ 2 chiều. Mọi tiến độ từng file được lưu vào SQLite WAL."
+          }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -108,9 +130,9 @@
 
   <style>
     :root {
-      --bg: #060a14;
-      --bg-2: #0c1324;
-      --surface: rgba(15, 23, 42, 0.72);
+      --bg: #050811;
+      --bg-2: #0a1020;
+      --surface: rgba(15, 23, 42, 0.7);
       --surface-solid: #0f172a;
       --surface-hover: rgba(23, 35, 62, 0.88);
       --border: rgba(148, 163, 184, 0.14);
@@ -123,10 +145,8 @@
       --cyan: #22d3ee;
       --emerald: #10b981;
       --gold: #f59e0b;
-      --gold-soft: #fbbf24;
       --radius: 18px;
-      --radius-sm: 12px;
-      --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.62);
       --font-sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       --font-mono: "JetBrains Mono", Consolas, monospace;
     }
@@ -137,11 +157,11 @@
       font-family: var(--font-sans);
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 80% 50% at 50% -12%, rgba(37, 99, 235, 0.26), transparent 65%),
-        radial-gradient(ellipse 50% 35% at 85% 15%, rgba(16, 185, 129, 0.12), transparent 60%),
-        radial-gradient(rgba(148, 163, 184, 0.11) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 28px 28px;
-      background-attachment: scroll;
+        radial-gradient(ellipse 85% 48% at 50% -10%, rgba(37, 99, 235, 0.28), transparent 65%),
+        radial-gradient(ellipse 48% 34% at 88% 12%, rgba(16, 185, 129, 0.13), transparent 58%),
+        radial-gradient(ellipse 40% 30% at 10% 30%, rgba(245, 158, 11, 0.07), transparent 55%),
+        radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
       color: var(--text);
       line-height: 1.65;
       overflow-x: hidden;
@@ -150,23 +170,22 @@
 
     a { color: var(--blue-bright); text-decoration: none; transition: color 0.18s ease; }
     a:hover { color: #93c5fd; }
-    .container { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
 
     /* Reading Progress Bar */
     .progress-bar {
-      position: fixed; top: 0; left: 0; z-index: 120;
+      position: fixed; top: 0; left: 0; z-index: 130;
       height: 2.5px; width: 0%;
       background: linear-gradient(90deg, #3b82f6, #22d3ee, #10b981, #f59e0b);
-      pointer-events: none;
-      transition: width 0.08s linear;
+      pointer-events: none; transition: width 0.08s linear;
     }
 
     /* Navbar */
     .nav {
       position: sticky; top: 0; z-index: 60;
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      background: rgba(6, 10, 20, 0.8);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      background: rgba(5, 8, 17, 0.82);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
@@ -181,20 +200,20 @@
     .brand img {
       width: 36px; height: 36px; border-radius: 10px;
       box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
     .brand small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
     .nav-links {
-      display: flex; align-items: center; gap: 6px;
+      display: flex; align-items: center; gap: 4px;
       padding: 4px 6px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border);
       font-size: 13.5px; font-weight: 600; flex-wrap: nowrap;
     }
     .nav-links a {
       color: #cbd5e1; white-space: nowrap; padding: 6px 11px; border-radius: 999px;
       transition: color 0.18s ease, background 0.18s ease;
     }
-    .nav-links a:hover { color: #fff; background: rgba(59, 130, 246, 0.18); }
+    .nav-links a:hover { color: #fff; background: rgba(59, 130, 246, 0.2); }
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .nav-actions .btn { white-space: nowrap; }
 
@@ -211,9 +230,9 @@
     .btn-primary {
       background: linear-gradient(135deg, #2563eb 0%, #3b82f6 55%, #0ea5e9 100%);
       color: #fff;
-      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
-    .btn-primary:hover { color: #fff; box-shadow: 0 14px 34px rgba(37, 99, 235, 0.5); filter: brightness(1.06); }
+    .btn-primary:hover { color: #fff; box-shadow: 0 14px 36px rgba(37, 99, 235, 0.54); filter: brightness(1.07); }
     .btn-dark {
       background: rgba(30, 41, 59, 0.85); color: #f8fafc;
       border-color: rgba(148, 163, 184, 0.25);
@@ -231,21 +250,21 @@
     }
     .btn-gold {
       background: linear-gradient(135deg, #d97706, #f59e0b); color: #090d16;
-      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.28);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.3);
     }
     .btn-gold:hover { color: #090d16; filter: brightness(1.08); }
     .btn-sm { padding: 7.5px 12.5px; font-size: 13px; border-radius: 10px; }
 
     /* Hero */
-    .hero { padding: 66px 0 42px; text-align: center; position: relative; }
+    .hero { padding: 62px 0 38px; text-align: center; position: relative; }
     .pill-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 15px; border-radius: 999px;
+      padding: 6px 16px; border-radius: 999px;
       background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fcd34d; font-size: 12.5px; font-weight: 700; letter-spacing: 0.2px;
+      border: 1px solid rgba(245, 158, 11, 0.36);
+      color: #fcd34d; font-size: 12.5px; font-weight: 700; letter-spacing: 0.25px;
       margin-bottom: 20px;
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.14);
     }
     .pulse-dot {
       width: 8px; height: 8px; border-radius: 50%; background: #34d399;
@@ -260,133 +279,172 @@
     .hero h1 {
       font-size: clamp(32px, 5.2vw, 56px);
       line-height: 1.12; font-weight: 800; letter-spacing: -1.1px;
-      max-width: 920px; margin: 0 auto 18px;
+      max-width: 930px; margin: 0 auto 18px;
     }
     .hero h1 .grad {
-      background: linear-gradient(95deg, #60a5fa 0%, #22d3ee 38%, #34d399 72%, #fbbf24 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
+      background: linear-gradient(95deg, #60a5fa 0%, #22d3ee 36%, #34d399 70%, #fbbf24 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .hero p.lead {
       font-size: clamp(16px, 1.9vw, 19px); color: var(--text-2);
-      max-width: 760px; margin: 0 auto 30px; font-weight: 400;
+      max-width: 760px; margin: 0 auto 30px;
     }
-    .dl-group {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
-      margin-bottom: 18px;
-    }
-    .dl-btn {
-      position: relative; padding: 14px 22px; font-size: 15px; border-radius: 14px;
-    }
+    .dl-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
+    .dl-btn { position: relative; padding: 14px 22px; font-size: 15px; border-radius: 14px; }
     .dl-btn.recommended::before {
       content: attr(data-rec);
       position: absolute; top: -11px; right: 12px;
       background: linear-gradient(135deg, #10b981, #059669);
       color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.3px;
-      padding: 2px 8px; border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.45);
+      padding: 2px 9px; border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.48);
     }
     .hero-meta {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
-      font-size: 13.5px; color: var(--muted); margin-bottom: 34px;
+      font-size: 13.5px; color: var(--muted); margin-bottom: 36px;
     }
     .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
 
-    /* Hero Preview Frame with Premium Glow */
-    .hero-stage { position: relative; max-width: 1020px; margin: 0 auto; }
+    /* Premium Desktop Window Mockup around Hero Screenshot */
+    .hero-stage { position: relative; max-width: 1040px; margin: 0 auto; }
     .hero-stage::before {
-      content: ""; position: absolute; inset: -18px -10px -10px; z-index: -1;
-      background: radial-gradient(ellipse 70% 55% at 50% 45%, rgba(59, 130, 246, 0.32), rgba(16, 185, 129, 0.14) 55%, transparent 78%);
-      filter: blur(28px); pointer-events: none;
+      content: ""; position: absolute; inset: -24px -16px -14px; z-index: -1;
+      background: radial-gradient(ellipse 72% 58% at 50% 42%, rgba(59, 130, 246, 0.36), rgba(16, 185, 129, 0.16) 54%, transparent 78%);
+      filter: blur(32px); pointer-events: none;
     }
-    .hero-preview {
+    .window-frame {
       border-radius: 20px; overflow: hidden;
       border: 1px solid rgba(96, 165, 250, 0.36);
-      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
-      background: #0b1120; cursor: zoom-in; position: relative;
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      background: #090f1d; cursor: zoom-in; position: relative;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .hero-preview:hover { transform: translateY(-3px); border-color: rgba(96, 165, 250, 0.62); }
-    .hero-preview img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+    .window-frame:hover { transform: translateY(-3px); border-color: rgba(96, 165, 250, 0.65); }
+    .window-bar {
+      height: 38px; padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(180deg, #131c31, #0d1424);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .win-dots { display: flex; align-items: center; gap: 7px; }
+    .win-dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .win-dots i:nth-child(1) { background: #ef4444; }
+    .win-dots i:nth-child(2) { background: #f59e0b; }
+    .win-dots i:nth-child(3) { background: #10b981; }
+    .win-title { font-family: var(--font-mono); font-size: 12px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .win-status {
+      font-size: 11.5px; font-weight: 700; color: #34d399;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .window-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
     .zoom-hint {
       position: absolute; bottom: 14px; right: 14px;
-      background: rgba(6, 10, 20, 0.78); backdrop-filter: blur(8px);
+      background: rgba(5, 8, 17, 0.82); backdrop-filter: blur(8px);
       border: 1px solid rgba(148, 163, 184, 0.28); color: #e2e8f0;
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
       pointer-events: none;
     }
 
-    /* Trust Stats & Supported Clouds Strip */
+    /* Trust Stats & Cloud Strip */
     .trust-strip { padding: 26px 0 18px; }
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
-      margin-bottom: 24px;
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
     .stat-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 15px; padding: 18px 16px; text-align: center;
+      border-radius: 16px; padding: 20px 16px; text-align: center;
       backdrop-filter: blur(10px);
     }
     .stat-num {
-      font-size: 26px; font-weight: 800; letter-spacing: -0.6px;
-      background: linear-gradient(90deg, #fff, #93c5fd);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
+      font-size: 28px; font-weight: 800; letter-spacing: -0.7px;
+      background: linear-gradient(90deg, #fff 15%, #93c5fd 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-    .stat-label { font-size: 13px; color: var(--muted); margin-top: 3px; font-weight: 500; }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; font-weight: 500; }
     .cloud-strip {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
-      padding: 16px 18px; border-radius: 15px;
-      background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border);
+      padding: 16px 18px; border-radius: 16px;
+      background: rgba(15, 23, 42, 0.56); border: 1px solid var(--border);
     }
-    .cloud-strip-label { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; margin-right: 6px; }
+    .cloud-strip-label { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-right: 4px; }
     .cloud-pill {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(30, 41, 59, 0.78); border: 1px solid rgba(148, 163, 184, 0.2);
       color: #e2e8f0;
     }
 
     /* Sections */
-    section { padding: 62px 0; scroll-margin-top: 84px; }
+    section { padding: 64px 0; scroll-margin-top: 84px; }
     #download { scroll-margin-top: 145px; }
-    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 40px; }
+    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 42px; }
     .sec-eyebrow {
-      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1px;
+      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.1px;
       text-transform: uppercase; color: var(--blue-bright); margin-bottom: 10px;
     }
     .sec-head h2 {
-      font-size: clamp(25px, 3.4vw, 36px); font-weight: 800; letter-spacing: -0.6px;
+      font-size: clamp(25px, 3.4vw, 37px); font-weight: 800; letter-spacing: -0.7px;
       margin-bottom: 12px; line-height: 1.2;
     }
     .sec-head p { color: var(--muted); font-size: 16px; }
 
-    /* Cards & Grids */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .card {
+    /* Bento Grid + Mouse Spotlight Glow */
+    .bento-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+    .bento-card {
+      position: relative; overflow: hidden;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px;
+      border-radius: var(--radius); padding: 26px;
       backdrop-filter: blur(10px);
-      transition: border-color 0.22s ease, transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
     }
-    .card:hover {
+    .bento-card::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(96, 165, 250, 0.16), transparent 60%);
+      transition: opacity 0.25s ease;
+    }
+    .bento-card:hover::before { opacity: 1; }
+    .bento-card:hover {
       border-color: rgba(96, 165, 250, 0.48);
-      background: var(--surface-hover);
       transform: translateY(-4px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
     }
+    .span-3 { grid-column: span 3; }
+    .span-2 { grid-column: span 2; }
     .card-ico {
       width: 46px; height: 46px; border-radius: 12px;
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 22px; margin-bottom: 14px;
-      background: rgba(59, 130, 246, 0.13); border: 1px solid rgba(96, 165, 250, 0.25);
+      background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(96, 165, 250, 0.28);
     }
-    .card h3 { font-size: 17.5px; font-weight: 700; margin-bottom: 8px; color: #fff; line-height: 1.35; }
-    .card p { font-size: 14.5px; color: var(--text-2); }
+    .bento-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #fff; line-height: 1.35; }
+    .bento-card p { font-size: 14.5px; color: var(--text-2); }
+    .mini-flow {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      margin-top: 16px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(5, 8, 17, 0.72); border: 1px solid rgba(148, 163, 184, 0.16);
+      font-family: var(--font-mono); font-size: 12px; color: #93c5fd;
+    }
+    .mini-flow .pill-ok { color: #34d399; font-weight: 700; }
+    .mini-flow .pill-warn { color: #fbbf24; font-weight: 700; }
 
-    /* Use-cases */
+    /* 3-Step How It Works */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; position: relative; }
+    .step-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.82), rgba(9, 14, 28, 0.92));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 26px 24px;
+      position: relative;
+    }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff;
+      font-weight: 800; font-size: 15px; display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 14px; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+    .step-card h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .step-card p { font-size: 14.2px; color: var(--text-2); }
+
+    /* Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
     .usecase-card {
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(10, 16, 30, 0.92));
       border: 1px solid var(--border); border-radius: var(--radius); padding: 22px;
@@ -400,8 +458,7 @@
     /* Lazy YouTube Video Demo */
     .video-shell {
       max-width: 880px; margin: 0 auto; border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(96, 165, 250, 0.32);
-      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(96, 165, 250, 0.34); box-shadow: var(--shadow-lg);
       background: #080d1a;
     }
     .yt-facade {
@@ -412,21 +469,20 @@
       width: 100%; height: 100%; object-fit: cover; display: block;
       filter: brightness(0.84); transition: transform 0.35s ease, filter 0.25s ease;
     }
-    .yt-facade:hover img { transform: scale(1.03); filter: brightness(0.95); }
+    .yt-facade:hover img { transform: scale(1.03); filter: brightness(0.96); }
     .yt-play-btn {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 78px; height: 78px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.35);
-      background: rgba(37, 99, 235, 0.9); color: #fff;
+      width: 78px; height: 78px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.36);
+      background: rgba(37, 99, 235, 0.92); color: #fff;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 12px 38px rgba(37, 99, 235, 0.6);
-      transition: transform 0.2s ease, background 0.2s ease;
-      cursor: pointer;
+      box-shadow: 0 12px 38px rgba(37, 99, 235, 0.62);
+      transition: transform 0.2s ease, background 0.2s ease; cursor: pointer;
     }
     .yt-facade:hover .yt-play-btn { transform: translate(-50%, -50%) scale(1.08); background: #2563eb; }
     .yt-play-btn svg { width: 30px; height: 30px; margin-left: 4px; fill: #fff; }
     .yt-caption {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 14px 20px; background: rgba(15, 23, 42, 0.92);
+      padding: 14px 20px; background: rgba(15, 23, 42, 0.94);
       border-top: 1px solid var(--border); font-size: 13.8px; color: var(--text-2);
     }
 
@@ -434,23 +490,17 @@
     .table-wrap {
       overflow-x: auto; border-radius: var(--radius);
       border: 1px solid var(--border-strong); background: var(--surface);
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.36);
     }
     table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
     th, td { padding: 15px 20px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: rgba(30, 41, 59, 0.85); color: #f8fafc; font-weight: 700; }
-    th.col-kdn { background: rgba(37, 99, 235, 0.22); color: #93c5fd; }
+    th { background: rgba(30, 41, 59, 0.86); color: #f8fafc; font-weight: 700; }
+    th.col-kdn { background: rgba(37, 99, 235, 0.24); color: #93c5fd; }
     tr:last-child td { border-bottom: none; }
-    td.win {
-      color: #86efac; font-weight: 600;
-      background: rgba(16, 185, 129, 0.05);
-    }
+    td.win { color: #86efac; font-weight: 600; background: rgba(16, 185, 129, 0.055); }
 
     /* Interactive Screenshots Gallery */
-    .gallery-tabs {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-      margin-bottom: 22px;
-    }
+    .gallery-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
     .gal-tab {
       background: rgba(15, 23, 42, 0.8); color: var(--text-2);
       border: 1px solid var(--border); border-radius: 999px;
@@ -460,16 +510,14 @@
     .gal-tab:hover { border-color: rgba(96, 165, 250, 0.5); color: #fff; }
     .gal-tab.active {
       background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff;
-      border-color: transparent; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.38);
+      border-color: transparent; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
     }
     .gallery-stage {
-      border-radius: 20px; overflow: hidden; border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 20px; overflow: hidden; border: 1px solid rgba(96, 165, 250, 0.32);
       background: #0b1120; box-shadow: var(--shadow-lg); cursor: zoom-in;
       margin-bottom: 18px; position: relative;
     }
-    .gallery-stage img {
-      display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
-    }
+    .gallery-stage img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
     .gallery-stage-cap {
       padding: 15px 20px; background: rgba(15, 23, 42, 0.94);
       border-top: 1px solid var(--border); font-size: 14.5px; font-weight: 600; color: #f1f5f9;
@@ -481,11 +529,11 @@
       background: #0b1120; padding: 0; cursor: pointer; opacity: 0.68;
       transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
     }
-    .thumb-btn:hover { opacity: 0.95; transform: translateY(-2px); }
-    .thumb-btn.active { opacity: 1; border-color: #3b82f6; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.32); }
+    .thumb-btn:hover { opacity: 0.96; transform: translateY(-2px); }
+    .thumb-btn.active { opacity: 1; border-color: #3b82f6; box-shadow: 0 6px 18px rgba(59, 130, 246, 0.34); }
     .thumb-btn img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 
-    /* Install & Copy Command */
+    /* Install & Security Checksum */
     .install-box {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 26px; backdrop-filter: blur(10px);
@@ -501,32 +549,53 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       margin-top: 10px; padding: 10px 12px; border-radius: 10px;
       background: #050811; border: 1px solid rgba(96, 165, 250, 0.28);
-      font-family: var(--font-mono); font-size: 12.8px; color: #93c5fd; overflow-x: auto;
+      font-family: var(--font-mono); font-size: 12.4px; color: #93c5fd; overflow-x: auto;
     }
+    .cmd-copy span { word-break: break-all; }
     .cmd-copy button {
       flex-shrink: 0; background: rgba(59, 130, 246, 0.18); color: #bfdbfe;
       border: 1px solid rgba(96, 165, 250, 0.35); border-radius: 7px;
       padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
       font-family: var(--font-sans); transition: background 0.15s;
     }
-    .cmd-copy button:hover { background: rgba(59, 130, 246, 0.34); color: #fff; }
+    .cmd-copy button:hover { background: rgba(59, 130, 246, 0.35); color: #fff; }
+    .checksum-bar {
+      margin-top: 18px; padding: 18px 22px; border-radius: var(--radius);
+      background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .checksum-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .checksum-head strong { color: #86efac; font-size: 14.5px; }
+    .checksum-head span { font-size: 12.8px; color: var(--muted); }
+
+    /* Changelog Timeline */
+    .changelog-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .cl-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 15px; padding: 20px 22px;
+      display: grid; grid-template-columns: 130px 1fr; gap: 16px; align-items: start;
+    }
+    .cl-ver {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 5px 11px; border-radius: 999px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 700;
+      background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+    .cl-item.latest .cl-ver { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+    .cl-body h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 5px; }
+    .cl-body p { font-size: 14px; color: var(--text-2); }
 
     /* FAQ */
-    .faq-list { max-width: 840px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
     details.faq {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 17px 22px; transition: border-color 0.2s ease;
     }
-    details.faq[open] { border-color: rgba(96, 165, 250, 0.42); }
+    details.faq[open] { border-color: rgba(96, 165, 250, 0.44); }
     details.faq summary {
       font-weight: 700; cursor: pointer; font-size: 15.5px; color: #fff;
       list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     details.faq summary::-webkit-details-marker { display: none; }
-    details.faq summary::after {
-      content: "+"; font-size: 20px; font-weight: 600; color: var(--blue-bright);
-      flex-shrink: 0; transition: transform 0.2s ease;
-    }
+    details.faq summary::after { content: "+"; font-size: 20px; font-weight: 600; color: var(--blue-bright); flex-shrink: 0; }
     details.faq[open] summary::after { content: "−"; color: #34d399; }
     details.faq p { margin-top: 12px; color: var(--text-2); font-size: 14.5px; line-height: 1.7; }
 
@@ -548,42 +617,56 @@
     }
     .support-badge {
       display: inline-flex; align-items: center; gap: 6px; width: fit-content;
-      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      margin-bottom: 12px;
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 12px;
     }
-    .support-card.donate .support-badge {
-      background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-    .support-card.service .support-badge {
-      background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35);
-    }
+    .support-card.donate .support-badge { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .support-card.service .support-badge { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
     .support-card h3 { font-size: 21px; font-weight: 800; color: #fff; margin-bottom: 9px; }
     .support-card p { font-size: 14.5px; color: var(--text-2); }
-    .support-points {
-      list-style: none; display: flex; flex-direction: column; gap: 8px;
-      margin-top: 14px; font-size: 14px; color: #e2e8f0;
-    }
+    .support-points { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 14px; font-size: 14px; color: #e2e8f0; }
     .support-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .support-actions .btn { font-size: 13.5px; padding: 10px 16px; }
     body[data-lang="en"] .lang-vi-only { display: none !important; }
     body[data-lang="vi"] .lang-en-only { display: none !important; }
 
-    /* Final CTA Band */
+    /* Final CTA + Share */
     .cta-band {
-      border-radius: 22px; padding: 38px 28px; text-align: center;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(16, 185, 129, 0.14) 55%, rgba(245, 158, 11, 0.14));
-      border: 1px solid rgba(96, 165, 250, 0.32);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border-radius: 22px; padding: 40px 28px; text-align: center;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.24), rgba(16, 185, 129, 0.14) 55%, rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
     }
-    .cta-band h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 800; margin-bottom: 10px; }
-    .cta-band p { color: var(--text-2); max-width: 640px; margin: 0 auto 22px; font-size: 15.5px; }
+    .cta-band h2 { font-size: clamp(22px, 3vw, 31px); font-weight: 800; margin-bottom: 10px; }
+    .cta-band p { color: var(--text-2); max-width: 640px; margin: 0 auto 24px; font-size: 15.5px; }
+    .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border); padding: 38px 0 42px; margin-top: 18px;
+      border-top: 1px solid var(--border); padding: 38px 0 88px; margin-top: 18px;
       text-align: center; color: var(--muted); font-size: 14px;
     }
     footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 12px; }
+
+    /* Floating Smart Download Bar */
+    .float-bar {
+      position: fixed; left: 50%; bottom: 16px; z-index: 58;
+      transform: translate(-50%, 120%); opacity: 0; pointer-events: none;
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 14px 10px 18px; border-radius: 999px;
+      background: rgba(10, 16, 30, 0.92); backdrop-filter: blur(16px);
+      border: 1px solid rgba(96, 165, 250, 0.38);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      max-width: calc(100vw - 24px);
+    }
+    .float-bar.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+    .float-bar-text { font-size: 13.5px; font-weight: 700; color: #f8fafc; white-space: nowrap; }
+    .float-bar-text span { color: #34d399; font-weight: 600; margin-left: 6px; }
+    .float-close {
+      background: transparent; border: none; color: var(--muted); cursor: pointer;
+      font-size: 18px; line-height: 1; padding: 4px 6px; border-radius: 50%;
+    }
+    .float-close:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
 
     /* Lightbox Enhanced */
     .lightbox {
@@ -599,8 +682,7 @@
       position: fixed; background: rgba(15, 23, 42, 0.85); color: #fff;
       border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 999px;
       width: 44px; height: 44px; font-size: 20px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: background 0.15s;
+      display: flex; align-items: center; justify-content: center; transition: background 0.15s;
     }
     .lb-btn:hover { background: #2563eb; border-color: #60a5fa; }
     .lb-close { top: 18px; right: 18px; }
@@ -610,7 +692,7 @@
 
     /* Back to Top */
     .back-top {
-      position: fixed; right: 20px; bottom: 22px; z-index: 55;
+      position: fixed; right: 20px; bottom: 20px; z-index: 55;
       width: 42px; height: 42px; border-radius: 12px;
       background: rgba(15, 23, 42, 0.88); color: #e2e8f0;
       border: 1px solid var(--border-strong); cursor: pointer;
@@ -622,7 +704,7 @@
     .back-top:hover { background: #2563eb; color: #fff; border-color: #60a5fa; }
 
     /* Scroll Reveal */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.52s ease, transform 0.52s ease; }
     .reveal.in { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
@@ -633,9 +715,12 @@
       .nav-links { display: none; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 860px) {
-      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+      .bento-grid { grid-template-columns: 1fr; }
+      .span-3, .span-2 { grid-column: span 1; }
+      .steps-grid, .grid-2 { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .cl-item { grid-template-columns: 1fr; gap: 10px; }
     }
     @media (max-width: 680px) {
       .container { padding: 0 14px; }
@@ -648,11 +733,13 @@
       .nav-actions .btn-home-brand { flex: 1 1 auto; min-width: 0; }
       .nav-actions #langBtn { flex: 0 0 auto; }
       .nav-actions .btn-primary { flex: 1 1 auto; min-width: 0; }
-      .hero { padding: 40px 0 30px; }
-      section { padding: 44px 0; scroll-margin-top: 112px; }
+      .hero { padding: 38px 0 28px; }
+      section { padding: 46px 0; scroll-margin-top: 112px; }
       #download { scroll-margin-top: 150px; }
       .grid-4 { grid-template-columns: 1fr; }
       .thumb-row { grid-template-columns: repeat(2, 1fr); }
+      .win-status { display: none; }
+      .float-bar-text span { display: none; }
       .lb-prev, .lb-next { width: 36px; height: 36px; font-size: 16px; }
     }
     @media (max-width: 370px) {
@@ -666,7 +753,7 @@
   <header class="nav">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="KeepDriveNeo Home">
-        <img src="images/logo.png" alt="KeepDriveNeo Logo" width="38" height="38" />
+        <img src="images/logo.png" alt="KeepDriveNeo Logo" width="36" height="36" />
         <div>
           KeepDriveNeo
           <small>v3.2.3 · Windows &amp; macOS</small>
@@ -725,7 +812,12 @@
         </div>
 
         <div class="hero-stage">
-          <div class="hero-preview" onclick="openLightboxByIndex(0)">
+          <div class="window-frame" onclick="openLightboxByIndex(0)">
+            <div class="window-bar">
+              <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="win-title">KeepDriveNeo v3.2.3 — Dual-Pane Cloud Engine</div>
+              <div class="win-status" data-vi="⚡ 0 KB tốn mạng" data-en="⚡ 0 KB Local Bandwidth">⚡ 0 KB tốn mạng</div>
+            </div>
             <img src="images/01_main_dual_pane.png" alt="Giao diện chính 2 cửa sổ KeepDriveNeo v3.2.3" fetchpriority="high" />
             <div class="zoom-hint" data-vi="🔍 Bấm để phóng to" data-en="🔍 Click to zoom">🔍 Bấm để phóng to</div>
           </div>
@@ -738,8 +830,8 @@
       <div class="container">
         <div class="stats-grid reveal">
           <div class="stat-card">
-            <div class="stat-num">150+</div>
-            <div class="stat-label" data-vi="Lượt tải thật trên GitHub" data-en="Real GitHub Downloads">Lượt tải thật trên GitHub</div>
+            <div class="stat-num" id="liveDownloads">150+</div>
+            <div class="stat-label" data-vi="Lượt tải thật trên GitHub" data-en="Verified GitHub Downloads">Lượt tải thật trên GitHub</div>
           </div>
           <div class="stat-card">
             <div class="stat-num">0 KB</div>
@@ -769,60 +861,97 @@
       </div>
     </div>
 
-    <!-- FEATURES -->
+    <!-- BENTO FEATURES -->
     <section id="features">
       <div class="container">
         <div class="sec-head reveal">
           <div class="sec-eyebrow" data-vi="TÍNH NĂNG CỐT LÕI" data-en="CORE CAPABILITIES">TÍNH NĂNG CỐT LÕI</div>
           <h2 data-vi="6 Lý do người dùng chuyển sang KeepDriveNeo" data-en="6 Reasons Power Users Switch to KeepDriveNeo">6 Lý do người dùng chuyển sang KeepDriveNeo</h2>
-          <p data-vi="Giải quyết dứt điểm những lỗi khó chịu nhất khi chuyển hàng trăm GB và hàng chục nghìn file Cloud mỗi ngày." data-en="Engineered from real-world workflows moving hundreds of gigabytes and tens of thousands of cloud files reliably.">
-            Giải quyết dứt điểm những lỗi khó chịu nhất khi chuyển hàng trăm GB và hàng chục nghìn file Cloud mỗi ngày.
+          <p data-vi="Giải quyết dứt điểm những nỗi đau lớn nhất khi chuyển hàng trăm GB và hàng chục nghìn file Cloud mỗi ngày." data-en="Engineered from real-world workflows moving hundreds of gigabytes and tens of thousands of cloud files reliably.">
+            Giải quyết dứt điểm những nỗi đau lớn nhất khi chuyển hàng trăm GB và hàng chục nghìn file Cloud mỗi ngày.
           </p>
         </div>
 
-        <div class="grid-3">
-          <article class="card reveal">
+        <div class="bento-grid">
+          <article class="bento-card span-3 reveal">
             <div class="card-ico">🛡️</div>
-            <h3 data-vi="Chống mất tác vụ khi mất điện" data-en="Crash-Proof SQLite WAL Queue">Chống mất tác vụ khi mất điện</h3>
-            <p data-vi="Lưu trạng thái từng file vào SQLite WAL. Mất điện hay tắt máy đột ngột, mở lại bấm 1 nút Tiếp tục tất cả chạy tiếp đúng chỗ đang dở." data-en="Every job and file state is persisted in SQLite WAL. After any power outage or reboot, reopen and click Resume All to pick up right where it stopped.">
-              Lưu trạng thái từng file vào SQLite WAL. Mất điện hay tắt máy đột ngột, mở lại bấm 1 nút Tiếp tục tất cả chạy tiếp đúng chỗ đang dở.
+            <h3 data-vi="Chống mất tác vụ khi mất điện (SQLite WAL)" data-en="Crash-Proof SQLite WAL Queue">Chống mất tác vụ khi mất điện (SQLite WAL)</h3>
+            <p data-vi="Mọi hàng đợi và trạng thái từng file được ghi bền vững vào SQLite WAL. Mất điện hay tắt máy đột ngột, mở lại bấm 1 nút Tiếp tục tất cả chạy tiếp đúng chỗ đang dở." data-en="Every job and file state is persisted in SQLite WAL. After any power outage or unexpected reboot, reopen and click Resume All to pick up right where it stopped.">
+              Mọi hàng đợi và trạng thái từng file được ghi bền vững vào SQLite WAL. Mất điện hay tắt máy đột ngột, mở lại bấm 1 nút Tiếp tục tất cả chạy tiếp đúng chỗ đang dở.
             </p>
+            <div class="mini-flow">
+              <span class="pill-warn">⚡ Mất điện @ 84%</span>
+              <span>→</span>
+              <span>SQLite WAL</span>
+              <span>→</span>
+              <span class="pill-ok">✓ Tiếp tục từ 84%</span>
+            </div>
           </article>
-          <article class="card reveal">
+
+          <article class="bento-card span-3 reveal">
             <div class="card-ico">☁️</div>
-            <h3 data-vi="Chuyển Drive ↔ Drive 0 tốn mạng" data-en="Zero-Bandwidth Server-Side Copy">Chuyển Drive ↔ Drive 0 tốn mạng</h3>
-            <p data-vi="Tự động chạy Server-Side Copy trực tiếp giữa hai máy chủ Google khi chia sẻ quyền Người xem, siêu nhanh và không ngốn băng thông nhà." data-en="Transfers directly between Google servers when shared as Viewer — blazing fast with zero local internet bandwidth used.">
-              Tự động chạy Server-Side Copy trực tiếp giữa hai máy chủ Google khi chia sẻ quyền Người xem, siêu nhanh và không ngốn băng thông nhà.
+            <h3 data-vi="Chuyển Drive ↔ Drive 0 tốn mạng nhà" data-en="Zero-Bandwidth Server-Side Copy">Chuyển Drive ↔ Drive 0 tốn mạng nhà</h3>
+            <p data-vi="Tự động chạy Server-Side Copy trực tiếp giữa hai máy chủ Google khi chia sẻ quyền Người xem — tốc độ siêu nhanh, không ngốn băng thông Internet nhà bạn." data-en="Transfers directly between Google servers when shared as Viewer — blazing fast with zero local internet bandwidth used.">
+              Tự động chạy Server-Side Copy trực tiếp giữa hai máy chủ Google khi chia sẻ quyền Người xem — tốc độ siêu nhanh, không ngốn băng thông Internet nhà bạn.
             </p>
+            <div class="mini-flow">
+              <span>Drive A</span>
+              <span>⚡ Google Server-Side ⚡</span>
+              <span>Drive B</span>
+              <span class="pill-ok">(0 KB/s Local)</span>
+            </div>
           </article>
-          <article class="card reveal">
+
+          <article class="bento-card span-2 reveal">
             <div class="card-ico">⚡</div>
-            <h3 data-vi="Nối tiếp file nặng (Byte-level Resume)" data-en="Byte-Level Resumable Transfers">Nối tiếp file nặng (Byte-level Resume)</h3>
-            <p data-vi="File video 4K hoặc file nén vài chục GB bị rớt mạng ở 85% sẽ nối tiếp ngay từ 85%, không bao giờ phải tải lại từ 0%." data-en="Huge 10GB–100GB+ files interrupted at 85% resume right from 85% instead of restarting from scratch.">
-              File video 4K hoặc file nén vài chục GB bị rớt mạng ở 85% sẽ nối tiếp ngay từ 85%, không bao giờ phải tải lại từ 0%.
+            <h3 data-vi="Nối tiếp file nặng hàng chục GB" data-en="Byte-Level Resumable Uploads">Nối tiếp file nặng hàng chục GB</h3>
+            <p data-vi="File video 4K hoặc file nén 10GB–100GB+ rớt mạng ở 85% sẽ nối tiếp ngay từ 85%, không bao giờ tải lại từ đầu." data-en="Huge 10GB–100GB+ files interrupted at 85% resume right from 85% instead of restarting from 0%.">
+              File video 4K hoặc file nén 10GB–100GB+ rớt mạng ở 85% sẽ nối tiếp ngay từ 85%, không bao giờ tải lại từ đầu.
             </p>
           </article>
-          <article class="card reveal">
+
+          <article class="bento-card span-2 reveal">
             <div class="card-ico">⏳</div>
-            <h3 data-vi="Tự xử lý hạn mức 750GB/ngày" data-en="Smart 750GB Daily Quota Handling">Tự xử lý hạn mức 750GB/ngày</h3>
-            <p data-vi="Tự phát hiện tài khoản chạm mốc tải lên 750GB/ngày của Google, tạm dừng an toàn, đếm ngược và tự động chạy tiếp sau 24h hoặc xoay vòng Gmail." data-en="Automatically detects Google's 750GB daily upload cap, pauses cleanly, counts down 24h, and resumes automatically — with optional account rotation.">
-              Tự phát hiện tài khoản chạm mốc tải lên 750GB/ngày của Google, tạm dừng an toàn, đếm ngược và tự động chạy tiếp sau 24h hoặc xoay vòng Gmail.
+            <h3 data-vi="Tự xử lý hạn mức 750GB/ngày" data-en="Smart 750GB Daily Quota">Tự xử lý hạn mức 750GB/ngày</h3>
+            <p data-vi="Tự nhận diện mốc 750GB/ngày của Google, tạm dừng an toàn, đếm ngược và tự chạy tiếp sau 24h hoặc xoay vòng Gmail dự phòng." data-en="Detects Google's 750GB daily upload cap cleanly, pauses safely, counts down 24h, and auto-resumes or rotates accounts.">
+              Tự nhận diện mốc 750GB/ngày của Google, tạm dừng an toàn, đếm ngược và tự chạy tiếp sau 24h hoặc xoay vòng Gmail dự phòng.
             </p>
           </article>
-          <article class="card reveal">
-            <div class="card-ico">🔐</div>
-            <h3 data-vi="Đa Cloud &amp; Két mã hóa AES-256" data-en="Multi-Cloud &amp; AES-256 Crypt Vault">Đa Cloud &amp; Két mã hóa AES-256</h3>
-            <p data-vi="Quản lý đồng thời Google Drive, Shared Drive, OneDrive, Dropbox, MEGA, WebDAV, SFTP và Kho mã hóa đầu-cuối ngay trong 1 cửa sổ." data-en="Manage Google Drive, Shared Drives, OneDrive, Dropbox, MEGA, WebDAV, SFTP, and encrypted Crypt vaults inside one clean dual-pane window.">
-              Quản lý đồng thời Google Drive, Shared Drive, OneDrive, Dropbox, MEGA, WebDAV, SFTP và Kho mã hóa đầu-cuối ngay trong 1 cửa sổ.
-            </p>
-          </article>
-          <article class="card reveal">
+
+          <article class="bento-card span-2 reveal">
             <div class="card-ico">🧰</div>
-            <h3 data-vi="13 Công cụ Pro miễn phí hoàn toàn" data-en="13 Built-in Pro Tools — All Free">13 Công cụ Pro miễn phí hoàn toàn</h3>
-            <p data-vi="Đồng bộ 2 chiều, Kiểm tra MD5, Tìm file trùng, Soi dung lượng TreeSize, Gắn ổ đĩa, Auto-Watch, Báo Telegram, Khóa PIN, Xem nhanh phím Space." data-en="Two-Way Sync, MD5 Verify, Duplicate Finder, TreeSize analyzer, Cloud Mount, Auto-Watch, Telegram Alerts, PIN Lock, and Quick Preview (Space).">
-              Đồng bộ 2 chiều, Kiểm tra MD5, Tìm file trùng, Soi dung lượng TreeSize, Gắn ổ đĩa, Auto-Watch, Báo Telegram, Khóa PIN, Xem nhanh phím Space.
+            <h3 data-vi="13 Công cụ Pro &amp; Két AES-256" data-en="13 Pro Tools &amp; AES-256 Vault">13 Công cụ Pro &amp; Két AES-256</h3>
+            <p data-vi="Đồng bộ 2 chiều, Kiểm tra MD5, Tìm file trùng, Soi dung lượng TreeSize, Gắn ổ đĩa, Auto-Watch, Báo Telegram, Khóa PIN, Xem nhanh Space." data-en="Two-Way Sync, MD5 Verify, Duplicate Finder, TreeSize, Cloud Mount, Auto-Watch, Telegram Alerts, PIN Lock &amp; Quick Preview.">
+              Đồng bộ 2 chiều, Kiểm tra MD5, Tìm file trùng, Soi dung lượng TreeSize, Gắn ổ đĩa, Auto-Watch, Báo Telegram, Khóa PIN, Xem nhanh Space.
             </p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow" data-vi="SIÊU DỄ SỬ DỤNG" data-en="EFFORTLESS WORKFLOW">SIÊU DỄ SỬ DỤNG</div>
+          <h2 data-vi="3 Bước bắt đầu trong chưa đầy 1 phút" data-en="Up and Running in 3 Simple Steps">3 Bước bắt đầu trong chưa đầy 1 phút</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-num">1</div>
+            <h3 data-vi="Tải &amp; Cài đặt trong 5 giây" data-en="Download &amp; Install in 5 Seconds">Tải &amp; Cài đặt trong 5 giây</h3>
+            <p data-vi="Chọn đúng bản Windows (.EXE) hoặc macOS (.DMG). Không cần đăng ký tài khoản, không cài kèm phần mềm rác." data-en="Grab the Windows (.EXE) or macOS (.DMG) installer. Zero account signup, zero bloatware.">Tải đúng bản Windows (.EXE) hoặc macOS (.DMG). Không cần đăng ký tài khoản, không cài kèm phần mềm rác.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">2</div>
+            <h3 data-vi="Kết nối Cloud trực tiếp 1 chạm" data-en="1-Click Local Cloud OAuth">Kết nối Cloud trực tiếp 1 chạm</h3>
+            <p data-vi="Bấm + Tài khoản và đăng nhập Google Drive, Shared Drive, OneDrive, Dropbox… Token lưu 100% cục bộ ngay trên máy bạn." data-en="Click + Account to sign in directly to Google Drive, Shared Drives, OneDrive, Dropbox… Tokens stay 100% local on your machine.">Bấm + Tài khoản và đăng nhập Google Drive, Shared Drive, OneDrive, Dropbox… Token lưu 100% cục bộ ngay trên máy bạn.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">3</div>
+            <h3 data-vi="Chọn thư mục &amp; Yên tâm đi ngủ" data-en="Transfer &amp; Walk Away">Chọn thư mục &amp; Yên tâm đi ngủ</h3>
+            <p data-vi="Chọn nguồn bên Trái, đích bên Phải, bấm Sao chép hoặc Đồng bộ 2 chiều. Xong việc tự báo Telegram hoặc tự tắt máy." data-en="Pick source on the Left, target on the Right, hit Copy or Two-Way Sync. Optional Telegram alert or auto-shutdown when done.">Chọn nguồn bên Trái, đích bên Phải, bấm Sao chép hoặc Đồng bộ 2 chiều. Xong việc tự báo Telegram hoặc tự tắt máy.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -842,7 +971,7 @@
           </div>
           <div class="usecase-card reveal">
             <div class="usecase-ico">🎓</div>
-            <h3 data-vi="Giáo viên &amp; Tài khoản Trường học" data-en="Educators &amp; Expiring Workspace">Giáo viên &amp; Tài khoản Trường học</h3>
+            <h3 data-vi="Giáo viên &amp; Drive trường học" data-en="Educators &amp; Expiring Workspace">Giáo viên &amp; Drive trường học</h3>
             <p data-vi="Dời toàn bộ giáo án, bài giảng từ Drive trường học sắp hết hạn sang tài khoản mới siêu tốc, kiểm tra MD5 không sót file." data-en="Migrate years of coursework off expiring school or Workspace Drives cleanly with MD5 integrity checks.">Dời toàn bộ giáo án, bài giảng từ Drive trường học sắp hết hạn sang tài khoản mới siêu tốc, kiểm tra MD5 không sót file.</p>
           </div>
           <div class="usecase-card reveal">
@@ -859,7 +988,7 @@
       </div>
     </section>
 
-    <!-- VIDEO DEMO (LAZY FACADE) -->
+    <!-- VIDEO DEMO -->
     <section id="demo">
       <div class="container">
         <div class="sec-head reveal">
@@ -878,7 +1007,7 @@
             </button>
           </div>
           <div class="yt-caption">
-            <span data-vi="▶️ Bấm để phát trực tiếp (chỉ tải YouTube khi bạn bấm xem — không làm chậm trang)" data-en="▶️ Click to play directly (lazy-loaded YouTube embed for instant page speed)">▶️ Bấm để phát trực tiếp (chỉ tải YouTube khi bạn bấm xem — không làm chậm trang)</span>
+            <span data-vi="▶️ Bấm để phát trực tiếp (chỉ nạp YouTube khi bạn bấm xem — tối ưu tốc độ trang)" data-en="▶️ Click to play directly (lazy-loaded YouTube embed for instant page speed)">▶️ Bấm để phát trực tiếp (chỉ nạp YouTube khi bạn bấm xem — tối ưu tốc độ trang)</span>
             <a href="https://youtu.be/5E994v_g9ZY" target="_blank" rel="noopener" data-vi="Mở trên YouTube ↗" data-en="Watch on YouTube ↗">Mở trên YouTube ↗</a>
           </div>
         </div>
@@ -966,11 +1095,11 @@
       </div>
     </section>
 
-    <!-- INSTALL -->
+    <!-- INSTALL & SECURITY CHECKSUM -->
     <section id="install">
       <div class="container">
         <div class="sec-head reveal">
-          <div class="sec-eyebrow" data-vi="BẮT ĐẦU TRONG 30 GIÂY" data-en="UP AND RUNNING IN 30 SECONDS">BẮT ĐẦU TRONG 30 GIÂY</div>
+          <div class="sec-eyebrow" data-vi="BẮT ĐẦU &amp; MINH BẠCH BẢO MẬT" data-en="INSTALL &amp; SECURITY VERIFICATION">BẮT ĐẦU &amp; MINH BẠCH BẢO MẬT</div>
           <h2 data-vi="Hướng dẫn cài đặt nhanh (Windows &amp; macOS)" data-en="Quick Install Guide (Windows &amp; macOS)">Hướng dẫn cài đặt nhanh (Windows &amp; macOS)</h2>
         </div>
         <div class="grid-2">
@@ -991,7 +1120,51 @@
             </ol>
             <div class="cmd-copy">
               <span id="macCmdText">xattr -cr /Applications/KeepDriveNeo.app</span>
-              <button type="button" id="copyMacCmd" data-vi="📋 Sao chép" data-en="📋 Copy">📋 Sao chép</button>
+              <button type="button" class="copy-trigger" data-copy-target="macCmdText" data-vi="📋 Sao chép" data-en="📋 Copy">📋 Sao chép</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="checksum-bar reveal">
+          <div class="checksum-head">
+            <strong data-vi="🔐 Mã kiểm tra toàn vẹn SHA-256 (Windows Setup v3.2.3)" data-en="🔐 Verified SHA-256 Checksum (Windows Setup v3.2.3)">🔐 Mã kiểm tra toàn vẹn SHA-256 (Windows Setup v3.2.3)</strong>
+            <span data-vi="Đối chiếu để đảm bảo file tải về nguyên bản 100%, không bị chỉnh sửa" data-en="Verify your download matches the official build byte-for-byte">Đối chiếu để đảm bảo file tải về nguyên bản 100%, không bị chỉnh sửa</span>
+          </div>
+          <div class="cmd-copy" style="margin-top:0;">
+            <span id="sha256Win">5709FD1E3EA0097C66DB0CACD5663E9B63FB77DB6B2563F53CE0D173F005FFFA</span>
+            <button type="button" class="copy-trigger" data-copy-target="sha256Win" data-vi="📋 Sao chép SHA-256" data-en="📋 Copy SHA-256">📋 Sao chép SHA-256</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHANGELOG -->
+    <section id="changelog">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-eyebrow" data-vi="CẬP NHẬT LIÊN TỤC" data-en="ACTIVELY MAINTAINED">CẬP NHẬT LIÊN TỤC</div>
+          <h2 data-vi="Nhật ký phát triển gần đây" data-en="Recent Release Highlights">Nhật ký phát triển gần đây</h2>
+        </div>
+        <div class="changelog-list">
+          <div class="cl-item latest reveal">
+            <div class="cl-ver">v3.2.3 · Latest</div>
+            <div class="cl-body">
+              <h3 data-vi="Sửa triệt để Microsoft OneDrive &amp; 44 bản dịch tiếng Anh" data-en="Full Microsoft OneDrive Fix &amp; 44 EN Backend Translations">Sửa triệt để Microsoft OneDrive &amp; 44 bản dịch tiếng Anh</h3>
+              <p data-vi="Tự động gọi Microsoft Graph lấy chuẩn drive_id/drive_type cho OneDrive, tự vá tài khoản cũ, sửa luồng Reconnect &amp; thanh đường dẫn Breadcrumb." data-en="Automatically resolves drive_id/drive_type via Microsoft Graph, auto-repairs existing OneDrive configs, and polishes Reconnect &amp; Breadcrumb sync.">Tự động gọi Microsoft Graph lấy chuẩn drive_id/drive_type cho OneDrive, tự vá tài khoản cũ, sửa luồng Reconnect &amp; thanh đường dẫn Breadcrumb.</p>
+            </div>
+          </div>
+          <div class="cl-item reveal">
+            <div class="cl-ver">v3.2.2</div>
+            <div class="cl-body">
+              <h3 data-vi="Khóa Google OAuth riêng, Thời gian tác vụ &amp; Tài khoản 2 Tab" data-en="Dedicated Google OAuth, Task Timing &amp; 2-Tab Account Manager">Khóa Google OAuth riêng, Thời gian tác vụ &amp; Tài khoản 2 Tab</h3>
+              <p data-vi="Đăng nhập Google Drive 1 chạm ổn định, hiển thị giờ bắt đầu/tổng thời gian/ETA/tốc độ trung bình và sửa độ tương phản Dark Mode." data-en="Smooth 1-click Google Drive OAuth, start time / elapsed / ETA / average speed metrics, plus polished Dark Mode contrast.">Đăng nhập Google Drive 1 chạm ổn định, hiển thị giờ bắt đầu/tổng thời gian/ETA/tốc độ trung bình và sửa độ tương phản Dark Mode.</p>
+            </div>
+          </div>
+          <div class="cl-item reveal">
+            <div class="cl-ver">v3.2.1</div>
+            <div class="cl-body">
+              <h3 data-vi="Hỗ trợ đa nền tảng macOS (Apple Silicon &amp; Intel) + Song ngữ 100%" data-en="Native macOS Builds (Apple Silicon &amp; Intel) + 100% Bilingual UI">Hỗ trợ đa nền tảng macOS (Apple Silicon &amp; Intel) + Song ngữ 100%</h3>
+              <p data-vi="Đóng gói đầy đủ bản .DMG cho Mac M1–M4 và Mac Intel, hoàn thiện 100% giao diện tiếng Anh &amp; tiếng Việt chuyển đổi tức thì." data-en="Added native .DMG builds for Apple Silicon and Intel Macs alongside complete 1-click Vietnamese/English localization.">Đóng gói đầy đủ bản .DMG cho Mac M1–M4 và Mac Intel, hoàn thiện 100% giao diện tiếng Anh &amp; tiếng Việt chuyển đổi tức thì.</p>
             </div>
           </div>
         </div>
@@ -1016,7 +1189,7 @@
           </details>
           <details class="faq reveal">
             <summary data-vi="3. Vì sao Windows SmartScreen hoặc macOS hiện cảnh báo khi mở lần đầu?" data-en="3. Why do Windows SmartScreen or macOS Gatekeeper show a warning on first launch?">3. Vì sao Windows SmartScreen hoặc macOS hiện cảnh báo khi mở lần đầu?</summary>
-            <p data-vi="Vì KeepDriveNeo là phần mềm miễn phí do cá nhân phát triển nên chưa mua chứng chỉ ký số thương mại (Code Signing / Apple Developer). Bạn chỉ cần bỏ qua 1 lần duy nhất theo hướng dẫn ở mục Cài đặt phía trên." data-en="Because KeepDriveNeo is a free indie app without paid commercial code-signing certificates yet. Follow the one-time step in the Quick Install section above to launch safely.">Vì KeepDriveNeo là phần mềm miễn phí do cá nhân phát triển nên chưa mua chứng chỉ ký số thương mại (Code Signing / Apple Developer). Bạn chỉ cần bỏ qua 1 lần duy nhất theo hướng dẫn ở mục Cài đặt phía trên.</p>
+            <p data-vi="Vì KeepDriveNeo là phần mềm miễn phí do cá nhân phát triển nên chưa mua chứng chỉ ký số thương mại (Code Signing / Apple Developer). Bạn có thể đối chiếu mã SHA-256 ở mục Cài đặt phía trên và bỏ qua cảnh báo 1 lần duy nhất." data-en="Because KeepDriveNeo is a free indie app without paid commercial code-signing certificates yet. You can verify the SHA-256 checksum above and approve it once on first launch.">Vì KeepDriveNeo là phần mềm miễn phí do cá nhân phát triển nên chưa mua chứng chỉ ký số thương mại (Code Signing / Apple Developer). Bạn có thể đối chiếu mã SHA-256 ở mục Cài đặt phía trên và bỏ qua cảnh báo 1 lần duy nhất.</p>
           </details>
           <details class="faq reveal">
             <summary data-vi="4. Chạm giới hạn 750GB/ngày của Google Drive thì xử lý thế nào?" data-en="4. What happens when I hit Google Drive's 750GB daily upload limit?">4. Chạm giới hạn 750GB/ngày của Google Drive thì xử lý thế nào?</summary>
@@ -1081,7 +1254,7 @@
       </div>
     </section>
 
-    <!-- FINAL CTA -->
+    <!-- FINAL CTA + SHARE -->
     <section style="padding-top: 12px;">
       <div class="container">
         <div class="cta-band reveal">
@@ -1089,7 +1262,10 @@
           <p data-vi="Tải miễn phí KeepDriveNeo v3.2.3 ngay hôm nay — cài đặt trong 5 giây, không cần đăng ký tài khoản, không quảng cáo." data-en="Download KeepDriveNeo v3.2.3 free today — installs in 5 seconds, no account signup, no ads.">
             Tải miễn phí KeepDriveNeo v3.2.3 ngay hôm nay — cài đặt trong 5 giây, không cần đăng ký tài khoản, không quảng cáo.
           </p>
-          <a class="btn btn-primary dl-btn" href="#download" data-vi="⬇️ Tải KeepDriveNeo v3.2.3 ngay" data-en="⬇️ Download KeepDriveNeo v3.2.3 Now">⬇️ Tải KeepDriveNeo v3.2.3 ngay</a>
+          <div class="cta-actions">
+            <a class="btn btn-primary dl-btn" href="#download" data-vi="⬇️ Tải KeepDriveNeo v3.2.3 ngay" data-en="⬇️ Download KeepDriveNeo v3.2.3 Now">⬇️ Tải KeepDriveNeo v3.2.3 ngay</a>
+            <button class="btn btn-dark dl-btn" type="button" id="shareLinkBtn" data-vi="🔗 Chia sẻ link cho bạn bè" data-en="🔗 Copy Share Link">🔗 Chia sẻ link cho bạn bè</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1108,6 +1284,13 @@
       <p>© 2026 KeepDriveNeo · Phát triển bởi <strong>NeoC</strong> (<a href="https://www.cuongthethoi.com">cuongthethoi.com</a>) · Sử dụng lõi <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> (MIT License)</p>
     </div>
   </footer>
+
+  <!-- Floating Smart Download Bar -->
+  <div class="float-bar" id="floatBar" role="region" aria-label="Quick Download">
+    <div class="float-bar-text">KeepDriveNeo v3.2.3 <span data-vi="· Miễn phí 100%" data-en="· 100% Free">· Miễn phí 100%</span></div>
+    <a class="btn btn-primary btn-sm" id="floatDlBtn" href="#download" data-vi="⬇️ Tải ngay" data-en="⬇️ Download">⬇️ Tải ngay</a>
+    <button class="float-close" id="floatClose" type="button" aria-label="Close">×</button>
+  </div>
 
   <!-- Enhanced Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
@@ -1150,6 +1333,7 @@
     const savedLang = localStorage.getItem("kdn_web_lang");
     const browserIsVi = (navigator.language || "vi").toLowerCase().startsWith("vi");
     let lang = savedLang === "en" || savedLang === "vi" ? savedLang : (browserIsVi ? "vi" : "en");
+    const isMacOS = /Macintosh|Mac OS X/i.test(navigator.userAgent || "");
 
     function setActiveShot(idx) {
       activeShotIdx = (idx + SHOTS.length) % SHOTS.length;
@@ -1190,19 +1374,21 @@
       if (e.key === "ArrowRight") openLightboxByIndex(activeShotIdx + 1);
     });
 
-    // Detect OS and highlight recommended download button
     function highlightRecommendedOS() {
-      const ua = navigator.userAgent || "";
-      const isMac = /Macintosh|Mac OS X/i.test(ua);
       const winBtn = document.getElementById("dlWin");
       const macArmBtn = document.getElementById("dlMacArm");
-      if (isMac) {
+      const floatDlBtn = document.getElementById("floatDlBtn");
+      if (isMacOS) {
         macArmBtn.classList.add("recommended", "btn-primary");
         macArmBtn.classList.remove("btn-dark");
         winBtn.classList.remove("recommended", "btn-primary");
         winBtn.classList.add("btn-dark");
+        floatDlBtn.href = macArmBtn.href;
+        floatDlBtn.textContent = lang === "en" ? "🍎 Download macOS" : "🍎 Tải bản macOS";
       } else {
         winBtn.classList.add("recommended");
+        floatDlBtn.href = winBtn.href;
+        floatDlBtn.textContent = lang === "en" ? "💻 Download Windows" : "💻 Tải bản Windows";
       }
       document.querySelectorAll(".dl-btn[data-rec-vi]").forEach((btn) => {
         btn.setAttribute("data-rec", lang === "en" ? btn.getAttribute("data-rec-en") : btn.getAttribute("data-rec-vi"));
@@ -1228,6 +1414,30 @@
     document.getElementById("langBtn").addEventListener("click", () => applyWebLang(lang === "vi" ? "en" : "vi"));
     applyWebLang(lang);
 
+    // Mouse Spotlight Glow on Bento Cards
+    document.querySelectorAll(".bento-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+        card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+      });
+    });
+
+    // Live GitHub Downloads Counter (fallback 150+)
+    fetch("https://api.github.com/repos/cuongneo/KeepDriveNeo/releases?per_page=20")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((releases) => {
+        if (!Array.isArray(releases)) return;
+        let total = 0;
+        releases.forEach((rel) => {
+          (rel.assets || []).forEach((a) => { total += a.download_count || 0; });
+        });
+        if (total >= 100) {
+          document.getElementById("liveDownloads").textContent = total.toLocaleString("en-US") + "+";
+        }
+      })
+      .catch(() => {});
+
     // Lazy YouTube embed on click
     const ytFacade = document.getElementById("ytFacade");
     function mountYouTube() {
@@ -1236,28 +1446,56 @@
     ytFacade.addEventListener("click", mountYouTube, { once: true });
     ytFacade.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); mountYouTube(); } }, { once: true });
 
-    // Copy macOS Terminal command
-    const copyMacBtn = document.getElementById("copyMacCmd");
-    copyMacBtn.addEventListener("click", async () => {
-      const cmd = document.getElementById("macCmdText").textContent;
+    // Copy buttons (macOS command & SHA-256)
+    document.querySelectorAll(".copy-trigger").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent.trim());
+          btn.textContent = lang === "en" ? "✅ Copied!" : "✅ Đã chép!";
+          setTimeout(() => {
+            btn.textContent = btn.getAttribute(lang === "en" ? "data-en" : "data-vi");
+          }, 2000);
+        } catch (_) {}
+      });
+    });
+
+    // Share link button
+    const shareBtn = document.getElementById("shareLinkBtn");
+    shareBtn.addEventListener("click", async () => {
+      const url = "https://keepdriveneo.cuongthethoi.com/";
       try {
-        await navigator.clipboard.writeText(cmd);
-        copyMacBtn.textContent = lang === "en" ? "✅ Copied!" : "✅ Đã chép!";
-        setTimeout(() => {
-          copyMacBtn.textContent = lang === "en" ? "📋 Copy" : "📋 Sao chép";
-        }, 2000);
+        if (navigator.share) {
+          await navigator.share({ title: document.title, url });
+        } else {
+          await navigator.clipboard.writeText(url);
+          shareBtn.textContent = lang === "en" ? "✅ Link copied!" : "✅ Đã sao chép link!";
+          setTimeout(() => {
+            shareBtn.textContent = shareBtn.getAttribute(lang === "en" ? "data-en" : "data-vi");
+          }, 2200);
+        }
       } catch (_) {}
     });
 
-    // Reading progress & back-to-top
+    // Reading progress, back-to-top & floating download bar
     const progressBar = document.getElementById("progressBar");
     const backTop = document.getElementById("backTop");
+    const floatBar = document.getElementById("floatBar");
+    let floatDismissed = false;
+    document.getElementById("floatClose").addEventListener("click", () => {
+      floatDismissed = true;
+      floatBar.classList.remove("show");
+    });
+
     window.addEventListener("scroll", () => {
       const doc = document.documentElement;
       const maxScroll = doc.scrollHeight - doc.clientHeight;
       const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
       progressBar.style.width = pct.toFixed(1) + "%";
-      backTop.classList.toggle("show", window.scrollY > 520);
+      backTop.classList.toggle("show", window.scrollY > 560);
+      const nearBottom = window.scrollY > maxScroll - 220;
+      floatBar.classList.toggle("show", !floatDismissed && window.scrollY > 680 && !nearBottom);
     }, { passive: true });
     backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
@@ -1270,7 +1508,7 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.08 });
       document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     } else {
       document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
@@ -1280,9 +1518,7 @@
     function scrollToHashTarget(smooth) {
       if (!window.location.hash) return;
       const target = document.querySelector(window.location.hash);
-      if (target) {
-        target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-      }
+      if (target) target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
     }
     window.addEventListener("load", () => {
       if (window.location.hash) {
