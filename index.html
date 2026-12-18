@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://keepdriveneo.cuongthethoi.com/" />
   <link rel="icon" type="image/png" href="images/logo.png?v=2" />
   <link rel="apple-touch-icon" href="images/logo.png?v=2" />
-  <link rel="preload" as="image" href="images/01_main_dual_pane.png?v=2" />
+  <link rel="preload" as="image" href="images/01_main_dual_pane.png?v=3" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:site_name" content="KeepDriveNeo" />
@@ -22,7 +22,7 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:title" content="KeepDriveNeo v3.2.3 — Chuyển Google Drive &amp; Đa Cloud Không Lo Mất Điện" />
   <meta property="og:description" content="Thay thế Air Explorer miễn phí cho Windows &amp; macOS: tự lưu từng file SQLite WAL chống mất điện, tải nối tiếp file nặng, chuyển Drive ↔ Drive 0 tốn mạng, song ngữ VI/EN." />
-  <meta property="og:image" content="https://keepdriveneo.cuongthethoi.com/images/cover-keepdriveneo-v3-2.png?v=2" />
+  <meta property="og:image" content="https://keepdriveneo.cuongthethoi.com/images/cover-keepdriveneo-v3-2.png?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="KeepDriveNeo v3.2.3 — Phần mềm quản lý và chuyển dữ liệu Google Drive &amp; Đa Cloud" />
@@ -31,7 +31,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="KeepDriveNeo v3.2.3 — Crash-Safe Google Drive &amp; Multi-Cloud Manager" />
   <meta name="twitter:description" content="Free Air Explorer alternative for Windows &amp; macOS: SQLite WAL crash recovery, byte-level resume, zero-bandwidth Google Server-Side Copy, 13 built-in Pro tools." />
-  <meta name="twitter:image" content="https://keepdriveneo.cuongthethoi.com/images/cover-keepdriveneo-v3-2.png?v=2" />
+  <meta name="twitter:image" content="https://keepdriveneo.cuongthethoi.com/images/cover-keepdriveneo-v3-2.png?v=3" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,8 +52,8 @@
         "applicationCategory": "UtilitiesApplication",
         "url": "https://keepdriveneo.cuongthethoi.com/",
         "downloadUrl": "https://github.com/cuongneo/KeepDriveNeo/releases/latest",
-        "screenshot": "https://keepdriveneo.cuongthethoi.com/images/01_main_dual_pane.png?v=2",
-        "image": "https://keepdriveneo.cuongthethoi.com/images/cover-keepdriveneo-v3-2.png?v=2",
+        "screenshot": "https://keepdriveneo.cuongthethoi.com/images/01_main_dual_pane.png?v=3",
+        "image": "https://keepdriveneo.cuongthethoi.com/images/cover-keepdriveneo-v3-2.png?v=3",
         "description": "Free dual-pane desktop cloud manager for Windows and macOS built on rclone. Crash-safe SQLite WAL transfer queue, byte-level resume, zero-bandwidth Google Drive Server-Side Copy, smart 750GB daily quota handling, and bilingual VI/EN interface.",
         "offers": {
           "@type": "Offer",
@@ -256,8 +256,8 @@
     /* Hero */
     .hero { padding: 44px 0 38px; text-align: center; position: relative; }
     .hero-brand {
-      display: inline-flex; align-items: center; justify-content: center; gap: 16px;
-      margin: 0 auto 18px; position: relative;
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      width: fit-content; margin: 0 auto 18px; position: relative;
     }
     .hero-brand::before {
       content: ""; position: absolute; inset: -16px -28px; z-index: -1;
@@ -855,7 +855,7 @@
               <div class="win-title">KeepDriveNeo v3.2.3 — Dual-Pane Cloud Engine</div>
               <div class="win-status" data-vi="⚡ 0 KB tốn mạng" data-en="⚡ 0 KB Local Bandwidth">⚡ 0 KB tốn mạng</div>
             </div>
-            <img src="images/01_main_dual_pane.png?v=2" alt="Giao diện chính 2 cửa sổ KeepDriveNeo v3.2.3" fetchpriority="high" />
+            <img src="images/01_main_dual_pane.png?v=3" alt="Giao diện chính 2 cửa sổ KeepDriveNeo v3.2.3" fetchpriority="high" />
             <div class="zoom-hint" data-vi="🔍 Bấm để phóng to" data-en="🔍 Click to zoom">🔍 Bấm để phóng to</div>
           </div>
         </div>
@@ -1137,7 +1137,7 @@
         </div>
 
         <div class="gallery-stage reveal" id="galleryStage">
-          <img id="galleryMainImg" src="images/01_main_dual_pane.png?v=2" alt="KeepDriveNeo Dual-Pane Explorer Dark Mode" loading="lazy" />
+          <img id="galleryMainImg" src="images/01_main_dual_pane.png?v=3" alt="KeepDriveNeo Dual-Pane Explorer Dark Mode" loading="lazy" />
           <div class="gallery-stage-cap">
             <span id="galleryMainCap">1. Giao diện chính 2 cửa sổ (Dark Mode) &amp; Chuyển 0 tốn mạng</span>
             <span style="color:#60a5fa;font-size:13px;" data-vi="🔍 Bấm để phóng to" data-en="🔍 Click to zoom">🔍 Bấm để phóng to</span>
@@ -1145,10 +1145,10 @@
         </div>
 
         <div class="thumb-row reveal">
-          <button class="thumb-btn active" type="button" data-idx="0" aria-label="Screenshot 1"><img src="images/01_main_dual_pane.png?v=2" loading="lazy" alt="Dual-Pane Explorer" /></button>
-          <button class="thumb-btn" type="button" data-idx="1" aria-label="Screenshot 2"><img src="images/02_recovery_stats.png?v=2" loading="lazy" alt="Crash Recovery &amp; Analytics" /></button>
-          <button class="thumb-btn" type="button" data-idx="2" aria-label="Screenshot 3"><img src="images/03_multicloud_pro.png?v=2" loading="lazy" alt="Multi-Cloud Dashboard" /></button>
-          <button class="thumb-btn" type="button" data-idx="3" aria-label="Screenshot 4"><img src="images/04_light_mode_preview.png?v=2" loading="lazy" alt="Light Mode &amp; Quick Preview" /></button>
+          <button class="thumb-btn active" type="button" data-idx="0" aria-label="Screenshot 1"><img src="images/01_main_dual_pane.png?v=3" loading="lazy" alt="Dual-Pane Explorer" /></button>
+          <button class="thumb-btn" type="button" data-idx="1" aria-label="Screenshot 2"><img src="images/02_recovery_stats.png?v=3" loading="lazy" alt="Crash Recovery &amp; Analytics" /></button>
+          <button class="thumb-btn" type="button" data-idx="2" aria-label="Screenshot 3"><img src="images/03_multicloud_pro.png?v=3" loading="lazy" alt="Multi-Cloud Dashboard" /></button>
+          <button class="thumb-btn" type="button" data-idx="3" aria-label="Screenshot 4"><img src="images/04_light_mode_preview.png?v=3" loading="lazy" alt="Light Mode &amp; Quick Preview" /></button>
         </div>
       </div>
     </section>
@@ -1366,22 +1366,22 @@
   <script>
     const SHOTS = [
       {
-        src: "images/01_main_dual_pane.png?v=2",
+        src: "images/01_main_dual_pane.png?v=3",
         vi: "1. Giao diện chính 2 cửa sổ (Dark Mode) & Chuyển 0 tốn mạng",
         en: "1. Dual-Pane Explorer (Dark Mode) & Zero-Bandwidth Server-Side Copy"
       },
       {
-        src: "images/02_recovery_stats.png?v=2",
+        src: "images/02_recovery_stats.png?v=3",
         vi: "2. Phục hồi sau mất điện & Thống kê hạn mức 750GB/ngày",
         en: "2. Crash Recovery Banner & 750GB Daily Quota Analytics"
       },
       {
-        src: "images/03_multicloud_pro.png?v=2",
+        src: "images/03_multicloud_pro.png?v=3",
         vi: "3. Bảng điều khiển Đa Cloud & Bộ Công cụ Pro",
         en: "3. Multi-Cloud Storage Dashboard & Built-in Pro Tools"
       },
       {
-        src: "images/04_light_mode_preview.png?v=2",
+        src: "images/04_light_mode_preview.png?v=3",
         vi: "4. Chế độ Sáng (Light Mode), Menu chuột phải & Xem nhanh (Space)",
         en: "4. Light Mode, Context Menu & Quick Preview (Space)"
       }
