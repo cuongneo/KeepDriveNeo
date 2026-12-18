@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="images/logo.png" alt="KeepDriveNeo Logo" width="110" />
+  <img src="images/logo.png?v=2" alt="KeepDriveNeo Logo" width="110" />
   <h1>KeepDriveNeo</h1>
   <p><strong>Phần mềm quản lý & chuyển dữ liệu Google Drive / Đa Cloud cho Windows & macOS</strong><br />
   <em>Resilient Windows & macOS Google Drive & Multi-Cloud Transfer Manager — Air Explorer Alternative</em></p>
@@ -52,7 +52,7 @@
 ## Tổng quan tính năng • Feature Overview
 
 <div align="center">
-  <img src="images/overview_landing.png" alt="KeepDriveNeo Feature Overview" width="100%" />
+  <img src="images/overview_landing.png?v=2" alt="KeepDriveNeo Feature Overview" width="100%" />
 </div>
 
 ---
@@ -102,16 +102,16 @@ Tired of losing your entire transfer queue when Windows crashes or loses power m
 ## Hình ảnh giao diện • Screenshots
 
 ### 1. Giao diện chính 2 cửa sổ (Dark Mode) • Dual-Pane Explorer & Smart Queue
-<img src="images/01_main_dual_pane.png" alt="Dual-Pane Explorer" width="100%" />
+<img src="images/01_main_dual_pane.png?v=2" alt="Dual-Pane Explorer" width="100%" />
 
 ### 2. Phục hồi sau mất điện & Thống kê 750GB/ngày • Crash Recovery & 750GB Analytics
-<img src="images/02_recovery_stats.png" alt="Recovery and Analytics" width="100%" />
+<img src="images/02_recovery_stats.png?v=2" alt="Recovery and Analytics" width="100%" />
 
 ### 3. Bảng điều khiển Đa Cloud & Công cụ Pro • Multi-Cloud Dashboard & Pro Tools
-<img src="images/03_multicloud_pro.png" alt="Multi-Cloud Dashboard" width="100%" />
+<img src="images/03_multicloud_pro.png?v=2" alt="Multi-Cloud Dashboard" width="100%" />
 
 ### 4. Chế độ Sáng, Menu chuột phải & Xem nhanh • Light Mode & Quick Preview
-<img src="images/04_light_mode_preview.png" alt="Light Mode and Quick Preview" width="100%" />
+<img src="images/04_light_mode_preview.png?v=2" alt="Light Mode and Quick Preview" width="100%" />
 
 ---
 
