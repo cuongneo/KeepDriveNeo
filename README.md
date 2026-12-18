@@ -3,8 +3,8 @@
   <h1>KeepDriveNeo</h1>
   <p><strong>Phần mềm quản lý & chuyển dữ liệu Google Drive / Đa Cloud cho Windows & macOS</strong><br />
   <em>Resilient Windows & macOS Google Drive & Multi-Cloud Transfer Manager — Air Explorer Alternative</em></p>
-  <p><sub>🇻🇳 Tự lưu tiến độ từng file • Chống mất tác vụ khi mất điện • Chuyển trực tiếp Server-Side 0 tốn mạng • Song ngữ Việt / Anh<br />
-  🇬🇧 Per-file SQLite WAL crash recovery • Byte-level resume • Zero-bandwidth Google Server-Side Copy • Bilingual VI / EN</sub></p>
+  <p><sub>🇻🇳 Lõi mã nguồn mở Rclone uy tín (100% cục bộ, không lo lộ thông tin) • Chống mất tác vụ khi mất điện • Chuyển Server-Side 0 tốn mạng • Song ngữ Việt / Anh<br />
+  🇬🇧 Trusted Open-Source Rclone Core (100% Local, Zero Data Leakage) • SQLite WAL Crash Recovery • Zero-Bandwidth Server-Side Copy • Bilingual VI / EN</sub></p>
 
   <p>
     <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest">
@@ -64,6 +64,7 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 
 | Tính năng nổi bật | Chi tiết |
 | :--- | :--- |
+| **🔒 Lõi mã nguồn mở Rclone uy tín — 100% Cục bộ** | Toàn bộ kết nối và truyền tải chạy trực tiếp trên lõi **[rclone](https://rclone.org/)** (mã nguồn mở MIT hàng đầu thế giới). Tài khoản và dữ liệu chỉ nằm trên máy bạn, kết nối thẳng tới Cloud — **không qua máy chủ trung gian, yên tâm tuyệt đối không lo lộ lọt thông tin**. |
 | **🌐 Song ngữ Việt / Anh 100% hoàn thiện (Mới v3.2.3)** | Nút **`🇻🇳 VI / 🇬🇧 EN`** ngay trên thanh tiêu đề, chuyển toàn bộ 100% giao diện, modal, công cụ Pro và hộp thoại tức thì không cần khởi động lại app. |
 | **🛡️ Chống mất tác vụ khi mất điện** | Toàn bộ hàng đợi và trạng thái **từng file** được lưu tức thì vào cơ sở dữ liệu nội bộ (SQLite WAL). Mở lại máy bấm **Tiếp tục tất cả** chạy tiếp ngay chỗ dở dang. |
 | **⚡ Tải nối tiếp từng khối (Byte-level Resume)** | File dung lượng lớn (vài chục GB) bị rớt mạng ở 85% sẽ nối tiếp từ 85%, không phải tải lại từ 0%. |
@@ -83,6 +84,7 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 
 Tired of losing your entire transfer queue when Windows crashes or loses power mid-transfer? **KeepDriveNeo** is a modern, free Windows alternative to Air Explorer built on top of `rclone v1.76.1`:
 
+- **🔒 Trusted Open-Source Rclone Core (100% Local, Zero Leakage):** All connections and transfers run directly on **[rclone](https://rclone.org/)** (MIT License) locally on your machine — zero middleman servers, so your cloud credentials and files stay strictly private.
 - **🌐 100% Bilingual UI (Complete in v3.2.3):** Switch every screen, modal, Pro tool, toast, and dialog between **Vietnamese (`🇻🇳 VI`)** and **English (`🇬🇧 EN`)** in 1 click directly from the top bar.
 - **🛡️ Crash-Proof Per-File Persistence (SQLite WAL):** Every file's progress is saved immediately. Reopen the app after a power outage and click **Resume All** to continue right where it stopped.
 - **⚡ Byte-Level Resumable Transfers:** Resume huge files (10GB–100GB+) across network drops without restarting from 0%.
