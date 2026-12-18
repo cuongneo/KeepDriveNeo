@@ -170,28 +170,32 @@
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      max-width: 1220px;
+      height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .brand {
-      display: flex; align-items: center; gap: 11px; color: #fff;
-      font-weight: 800; font-size: 18px; letter-spacing: -0.3px; flex-shrink: 0;
+      display: flex; align-items: center; gap: 10px; color: #fff;
+      font-weight: 800; font-size: 17.5px; letter-spacing: -0.3px; flex-shrink: 0; white-space: nowrap;
     }
     .brand:hover { color: #fff; }
     .brand img {
-      width: 38px; height: 38px; border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 10px;
       box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .brand small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
-    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 600; }
-    .nav-links a { color: #cbd5e1; position: relative; padding: 4px 0; }
-    .nav-links a:hover { color: #fff; }
-    .nav-links a::after {
-      content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px;
-      background: linear-gradient(90deg, #60a5fa, #34d399); transition: width 0.2s ease; border-radius: 2px;
+    .nav-links {
+      display: flex; align-items: center; gap: 6px;
+      padding: 4px 6px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border);
+      font-size: 13.5px; font-weight: 600; flex-wrap: nowrap;
     }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-actions { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .nav-links a {
+      color: #cbd5e1; white-space: nowrap; padding: 6px 11px; border-radius: 999px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(59, 130, 246, 0.18); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .nav-actions .btn { white-space: nowrap; }
 
     /* Buttons */
@@ -625,7 +629,7 @@
       .pulse-dot { animation: none; }
     }
 
-    @media (max-width: 1024px) {
+    @media (max-width: 1140px) {
       .nav-links { display: none; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
@@ -670,12 +674,11 @@
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#features" data-vi="Tính năng" data-en="Features">Tính năng</a>
-        <a href="#demo" data-vi="Video Demo" data-en="Video Demo">Video Demo</a>
+        <a href="#demo" data-vi="Demo" data-en="Demo">Demo</a>
         <a href="#compare" data-vi="So sánh" data-en="Compare">So sánh</a>
-        <a href="#screenshots" data-vi="Giao diện" data-en="Screenshots">Giao diện</a>
+        <a href="#screenshots" data-vi="Giao diện" data-en="UI">Giao diện</a>
         <a href="#install" data-vi="Cài đặt" data-en="Install">Cài đặt</a>
-        <a href="#faq">FAQ</a>
-        <a href="#support" data-vi="Ủng hộ &amp; Dịch vụ" data-en="Support &amp; Service">Ủng hộ &amp; Dịch vụ</a>
+        <a href="#support" data-vi="Ủng hộ" data-en="Support">Ủng hộ</a>
       </nav>
       <div class="nav-actions">
         <a class="btn btn-home-brand btn-sm" href="https://www.cuongthethoi.com" target="_blank" rel="noopener" title="Về trang chủ Cường ThếThôi">🏠 <span>cuongthethoi.com</span></a>
