@@ -405,8 +405,17 @@
       transform: translateY(-4px);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
     }
+    .span-6 { grid-column: span 6; }
     .span-3 { grid-column: span 3; }
     .span-2 { grid-column: span 2; }
+    .bento-card.trust-core {
+      border-color: rgba(52,211,153,.32);
+      background: linear-gradient(135deg, rgba(16,185,129,.09), rgba(15,23,42,.82) 55%);
+    }
+    .bento-card.trust-core .card-ico {
+      background: linear-gradient(135deg, rgba(16,185,129,.22), rgba(56,189,248,.16));
+      border-color: rgba(52,211,153,.35);
+    }
     .card-ico {
       width: 46px; height: 46px; border-radius: 12px;
       display: inline-flex; align-items: center; justify-content: center;
@@ -715,7 +724,7 @@
     }
     @media (max-width: 900px) {
       .bento-grid { grid-template-columns: 1fr; }
-      .span-3, .span-2 { grid-column: span 1; }
+      .span-6, .span-3, .span-2 { grid-column: span 1; }
       .steps-grid, .grid-2 { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .cl-item { grid-template-columns: 1fr; gap: 10px; }
@@ -786,8 +795,8 @@
           Chuyển Google Drive &amp; Đa Cloud <span class="grad">Không Lo Mất Điện</span>
         </h1>
 
-        <p class="lead" data-vi="Phần mềm thay thế Air Explorer gọn mượt: tự lưu tiến độ từng file vào SQLite WAL, nối tiếp file nặng hàng chục GB, chuyển giữa 2 Google Drive trực tiếp trên máy chủ Google (0 tốn mạng) và song ngữ Việt / Anh 1 chạm." data-en="A crash-proof Air Explorer alternative for Windows &amp; macOS: per-file SQLite WAL queue recovery, byte-level resume for huge files, zero-bandwidth Google Server-Side Copy, and 1-click VI/EN interface.">
-          Phần mềm thay thế Air Explorer gọn mượt: tự lưu tiến độ từng file vào SQLite WAL, nối tiếp file nặng hàng chục GB, chuyển giữa 2 Google Drive trực tiếp trên máy chủ Google (0 tốn mạng) và song ngữ Việt / Anh 1 chạm.
+        <p class="lead" data-vi="Phần mềm thay thế Air Explorer xây dựng trên lõi mã nguồn mở Rclone uy tín: chạy 100% cục bộ không lo lộ lọt thông tin, tự lưu tiến độ từng file vào SQLite WAL chống mất điện, chuyển Drive ↔ Drive 0 tốn mạng và song ngữ Việt / Anh 1 chạm." data-en="A crash-proof Air Explorer alternative powered by the trusted open-source Rclone core: 100% local with zero data leakage, per-file SQLite WAL queue recovery, zero-bandwidth Google Server-Side Copy, and 1-click VI/EN interface.">
+          Phần mềm thay thế Air Explorer xây dựng trên lõi mã nguồn mở Rclone uy tín: chạy 100% cục bộ không lo lộ lọt thông tin, tự lưu tiến độ từng file vào SQLite WAL chống mất điện, chuyển Drive ↔ Drive 0 tốn mạng và song ngữ Việt / Anh 1 chạm.
         </p>
 
         <div class="dl-group" id="download">
@@ -804,8 +813,8 @@
 
         <div class="hero-meta">
           <span data-vi="✅ Miễn phí, không quảng cáo" data-en="✅ 100% Free, No Ads">✅ Miễn phí, không quảng cáo</span>
-          <span data-vi="🔒 Chạy 100% cục bộ trên máy" data-en="🔒 100% Local — Zero Middleman">🔒 Chạy 100% cục bộ trên máy</span>
-          <span data-vi="⚡ Lõi rclone v1.76.1 (MIT)" data-en="⚡ Powered by rclone v1.76.1 (MIT)">⚡ Lõi rclone v1.76.1 (MIT)</span>
+          <span data-vi="🔒 100% cục bộ — Không lộ thông tin" data-en="🔒 100% Local — Zero Data Leakage">🔒 100% cục bộ — Không lộ thông tin</span>
+          <span data-vi="🛡️ Lõi mã nguồn mở Rclone uy tín (MIT)" data-en="🛡️ Trusted Open-Source Rclone Core (MIT)">🛡️ Lõi mã nguồn mở Rclone uy tín (MIT)</span>
           <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest" target="_blank" rel="noopener">GitHub Releases ↗</a>
         </div>
 
@@ -922,6 +931,22 @@
             <p data-vi="Đồng bộ 2 chiều, Kiểm tra MD5, Tìm file trùng, Soi dung lượng TreeSize, Gắn ổ đĩa, Auto-Watch, Báo Telegram, Khóa PIN, Xem nhanh Space." data-en="Two-Way Sync, MD5 Verify, Duplicate Finder, TreeSize, Cloud Mount, Auto-Watch, Telegram Alerts, PIN Lock &amp; Quick Preview.">
               Đồng bộ 2 chiều, Kiểm tra MD5, Tìm file trùng, Soi dung lượng TreeSize, Gắn ổ đĩa, Auto-Watch, Báo Telegram, Khóa PIN, Xem nhanh Space.
             </p>
+          </article>
+
+          <article class="bento-card span-6 trust-core reveal">
+            <div class="card-ico">🔒</div>
+            <h3 data-vi="Xây dựng trên lõi mã nguồn mở Rclone uy tín — 100% cục bộ, không lo lộ lọt thông tin" data-en="Built on Trusted Open-Source Rclone Core — 100% Local, Zero Data Leakage">Xây dựng trên lõi mã nguồn mở Rclone uy tín — 100% cục bộ, không lo lộ lọt thông tin</h3>
+            <p data-vi="Toàn bộ kết nối và truyền tải dữ liệu đều chạy trực tiếp trên lõi Rclone (mã nguồn mở MIT uy tín hàng đầu thế giới). Tài khoản và file chỉ nằm trên máy tính của bạn, kết nối thẳng tới Google / Microsoft / Dropbox — tuyệt đối không đi qua máy chủ trung gian, yên tâm sử dụng không lo lộ lọt dữ liệu." data-en="All cloud connections and transfers run directly on Rclone, the world's most trusted open-source cloud engine (MIT License). Your credentials and files stay strictly on your own computer and connect directly to Google / Microsoft / Dropbox — zero middleman servers, zero data leakage.">
+              Toàn bộ kết nối và truyền tải dữ liệu đều chạy trực tiếp trên lõi Rclone (mã nguồn mở MIT uy tín hàng đầu thế giới). Tài khoản và file chỉ nằm trên máy tính của bạn, kết nối thẳng tới Google / Microsoft / Dropbox — tuyệt đối không đi qua máy chủ trung gian, yên tâm sử dụng không lo lộ lọt dữ liệu.
+            </p>
+            <div class="mini-flow">
+              <span data-vi="💻 Máy tính của bạn" data-en="💻 Your Computer">💻 Máy tính của bạn</span>
+              <span>→</span>
+              <span>🔒 Rclone Core (MIT)</span>
+              <span>→</span>
+              <span>☁️ Google / Microsoft / Dropbox</span>
+              <span class="pill-ok" data-vi="✓ 0 Máy chủ trung gian" data-en="✓ Zero Middleman">✓ 0 Máy chủ trung gian</span>
+            </div>
           </article>
         </div>
       </div>
@@ -1048,6 +1073,11 @@
                 <td><strong data-vi="Công cụ Pro &amp; Lịch đồng bộ" data-en="Pro Tools &amp; Scheduling">Công cụ Pro &amp; Lịch đồng bộ</strong></td>
                 <td data-vi="Khóa ở gói Pro trả phí" data-en="Locked behind paid Pro license">Khóa ở gói Pro trả phí</td>
                 <td class="win" data-vi="✓ Mở miễn phí toàn bộ (Windows &amp; macOS)" data-en="✓ 100% Free on both Windows &amp; macOS">✓ Mở miễn phí toàn bộ (Windows &amp; macOS)</td>
+              </tr>
+              <tr>
+                <td><strong data-vi="Lõi xử lý &amp; Minh bạch bảo mật" data-en="Core Engine &amp; Data Privacy">Lõi xử lý &amp; Minh bạch bảo mật</strong></td>
+                <td data-vi="Mã nguồn đóng hoàn toàn" data-en="Fully closed-source engine">Mã nguồn đóng hoàn toàn</td>
+                <td class="win" data-vi="✓ Lõi mã nguồn mở Rclone uy tín — 100% cục bộ, không lo lộ thông tin" data-en="✓ Trusted open-source Rclone core — 100% local, zero middleman">✓ Lõi mã nguồn mở Rclone uy tín — 100% cục bộ, không lo lộ thông tin</td>
               </tr>
               <tr>
                 <td><strong data-vi="Ngôn ngữ giao diện" data-en="Interface Language">Ngôn ngữ giao diện</strong></td>
@@ -1179,7 +1209,7 @@
         <div class="faq-list">
           <details class="faq reveal" open>
             <summary data-vi="1. Dữ liệu và tài khoản Cloud của mình có đi qua máy chủ trung gian không?" data-en="1. Does my data or credentials pass through any third-party server?">1. Dữ liệu và tài khoản Cloud của mình có đi qua máy chủ trung gian không?</summary>
-            <p data-vi="Hoàn toàn không. KeepDriveNeo chạy 100% cục bộ trên máy tính Windows hoặc macOS của bạn, kết nối trực tiếp tới Google / Microsoft / Dropbox... bằng lõi nguồn mở uy tín rclone (MIT License). Tác giả không bao giờ thấy hay lưu trữ tệp của bạn." data-en="Never. KeepDriveNeo runs 100% locally on your Windows or macOS machine, connecting directly to Google / Microsoft / Dropbox via open-source rclone (MIT License). No middleman server ever touches your files or tokens.">Hoàn toàn không. KeepDriveNeo chạy 100% cục bộ trên máy tính Windows hoặc macOS của bạn, kết nối trực tiếp tới Google / Microsoft / Dropbox... bằng lõi nguồn mở uy tín rclone (MIT License). Tác giả không bao giờ thấy hay lưu trữ tệp của bạn.</p>
+            <p data-vi="Hoàn toàn không. KeepDriveNeo được xây dựng trực tiếp trên lõi mã nguồn mở Rclone (MIT License) uy tín hàng đầu thế giới, chạy 100% cục bộ trên máy tính Windows hoặc macOS của bạn và kết nối thẳng tới Google / Microsoft / Dropbox. Không có bất kỳ máy chủ trung gian nào nên bạn hoàn toàn yên tâm không lo lộ lọt tài khoản hay dữ liệu." data-en="Never. KeepDriveNeo is built directly on the trusted open-source Rclone core (MIT License), running 100% locally on your Windows or macOS machine and connecting directly to Google / Microsoft / Dropbox. There is zero middleman server, so your accounts and files stay completely private.">Hoàn toàn không. KeepDriveNeo được xây dựng trực tiếp trên lõi mã nguồn mở Rclone (MIT License) uy tín hàng đầu thế giới, chạy 100% cục bộ trên máy tính Windows hoặc macOS của bạn và kết nối thẳng tới Google / Microsoft / Dropbox. Không có bất kỳ máy chủ trung gian nào nên bạn hoàn toàn yên tâm không lo lộ lọt tài khoản hay dữ liệu.</p>
           </details>
           <details class="faq reveal">
             <summary data-vi="2. Làm sao chuyển giữa 2 tài khoản Google Drive mà không tốn mạng nhà?" data-en="2. How do I copy between two Google Drives with zero local bandwidth?">2. Làm sao chuyển giữa 2 tài khoản Google Drive mà không tốn mạng nhà?</summary>
