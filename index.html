@@ -1441,12 +1441,12 @@
         macArmBtn.classList.remove("btn-dark");
         winBtn.classList.remove("recommended", "btn-primary");
         winBtn.classList.add("btn-dark");
-        floatDlBtn.href = macArmBtn.href;
-        floatDlBtn.textContent = lang === "en" ? "🍎 Download macOS" : "🍎 Tải bản macOS";
       } else {
         winBtn.classList.add("recommended");
-        floatDlBtn.href = winBtn.href;
-        floatDlBtn.textContent = lang === "en" ? "💻 Download Windows" : "💻 Tải bản Windows";
+      }
+      if (floatDlBtn) {
+        floatDlBtn.setAttribute("href", "#download");
+        floatDlBtn.textContent = lang === "en" ? "⬇️ Choose Win / macOS" : "⬇️ Chọn bản Win / macOS";
       }
       document.querySelectorAll(".dl-btn[data-rec-vi]").forEach((btn) => {
         btn.setAttribute("data-rec", lang === "en" ? btn.getAttribute("data-rec-en") : btn.getAttribute("data-rec-vi"));
