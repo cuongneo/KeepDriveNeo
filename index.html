@@ -664,6 +664,24 @@
     body[data-lang="en"] .lang-vi-only { display: none !important; }
     body[data-lang="vi"] .lang-en-only { display: none !important; }
 
+    /* NeoC Ecosystem */
+    .eco-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .eco-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .eco-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .eco-card.active {
+      border-color: rgba(59, 130, 246, 0.5);
+      background: linear-gradient(155deg, rgba(37, 99, 235, 0.14), rgba(16, 185, 129, 0.06));
+    }
+    .eco-tag { font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.4px; }
+    .eco-card.active .eco-tag { color: var(--blue-bright); }
+    .eco-card h3 { font-size: 18px; font-weight: 800; margin: 6px 0 8px; }
+    .eco-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+    .eco-card .btn { width: 100%; font-size: 13.5px; padding: 10px 14px; }
+
     /* Final CTA + Share */
     .cta-band {
       border-radius: 22px; padding: 40px 28px; text-align: center;
@@ -754,7 +772,7 @@
     @media (max-width: 900px) {
       .bento-grid { grid-template-columns: 1fr; }
       .span-6, .span-3, .span-2 { grid-column: span 1; }
-      .steps-grid, .grid-2 { grid-template-columns: 1fr; }
+      .steps-grid, .grid-2, .eco-grid { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .cl-item { grid-template-columns: 1fr; gap: 10px; }
     }
@@ -1317,6 +1335,51 @@
       </div>
     </section>
 
+    <!-- NEOC ECOSYSTEM -->
+    <section id="ecosystem" style="padding-top: 16px;">
+      <div class="container">
+        <div class="sec-head reveal" style="margin-bottom: 30px;">
+          <div class="eyebrow" data-vi="HỆ SINH THÁI PHẦN MỀM NEOC" data-en="NEOC SOFTWARE ECOSYSTEM">HỆ SINH THÁI PHẦN MỀM NEOC</div>
+          <h2 data-vi="Hệ sinh thái phần mềm NeoC" data-en="NeoC Software Ecosystem">Hệ sinh thái phần mềm NeoC</h2>
+          <p data-vi="Các công cụ thực chiến, gọn nhẹ, miễn phí &amp; 0 quảng cáo phục vụ công việc hằng ngày." data-en="Lightweight, practical, ad-free tools built for daily productivity.">
+            Các công cụ thực chiến, gọn nhẹ, miễn phí &amp; 0 quảng cáo phục vụ công việc hằng ngày.
+          </p>
+        </div>
+        <div class="eco-grid reveal">
+          <div class="eco-card active">
+            <div>
+              <div class="eco-tag">Windows &amp; macOS · v3.2.3</div>
+              <h3>☁️ KeepDriveNeo</h3>
+              <p data-vi="Quản lý &amp; chuyển dữ liệu Google Drive / Đa Cloud cục bộ trên lõi Rclone, chống mất điện, 0 tốn mạng." data-en="Crash-safe Google Drive &amp; Multi-Cloud desktop manager built on rclone with zero-bandwidth Server-Side Copy.">
+                Quản lý &amp; chuyển dữ liệu Google Drive / Đa Cloud cục bộ trên lõi Rclone, chống mất điện, 0 tốn mạng.
+              </p>
+            </div>
+            <a href="#download" class="btn btn-primary" data-vi="⬇️ Tải KeepDriveNeo" data-en="⬇️ Download KeepDriveNeo">⬇️ Tải KeepDriveNeo</a>
+          </div>
+          <div class="eco-card">
+            <div>
+              <div class="eco-tag">Windows &amp; macOS</div>
+              <h3>🧹 SweepNeo</h3>
+              <p data-vi="Dọn rác máy tính an toàn tuyệt đối, mặc định đẩy vào Thùng rác, kèm Chổi Nổi trong suốt 100%." data-en="Safe, ad-free disk cleaner that moves junk to Trash by default, with a transparent Floating Broom widget.">
+                Dọn rác máy tính an toàn tuyệt đối, mặc định đẩy vào Thùng rác, kèm Chổi Nổi trong suốt 100%.
+              </p>
+            </div>
+            <a href="https://sweepneo.cuongthethoi.com" target="_blank" rel="noopener" class="btn btn-dark" data-vi="Khám phá SweepNeo →" data-en="Explore SweepNeo →">Khám phá SweepNeo →</a>
+          </div>
+          <div class="eco-card">
+            <div>
+              <div class="eco-tag">Windows · macOS · iPhone · v2.0.0</div>
+              <h3>✅ TickNeo</h3>
+              <p data-vi="Nhắc việc cho trợ lý AI (TickAI) &amp; Quản lý việc hằng ngày (TickDaily) đồng bộ 2 chiều Windows / macOS / iPhone." data-en="AI task bridge (TickAI) &amp; daily task manager synced across Windows, macOS &amp; iPhone.">
+                Nhắc việc cho trợ lý AI (TickAI) &amp; Quản lý việc hằng ngày (TickDaily) đồng bộ 2 chiều Windows / macOS / iPhone.
+              </p>
+            </div>
+            <a href="https://tickneo.cuongthethoi.com" target="_blank" rel="noopener" class="btn btn-dark" data-vi="Khám phá TickNeo →" data-en="Explore TickNeo →">Khám phá TickNeo →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FINAL CTA + SHARE -->
     <section style="padding-top: 12px;">
       <div class="container">
@@ -1338,10 +1401,13 @@
     <div class="container">
       <div class="links">
         <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener">🌐 Blog Cường ThếThôi</a>
+        <a href="https://bio.cuongthethoi.com" target="_blank" rel="noopener">🔗 Bio NeoC</a>
         <a href="https://github.com/cuongneo/KeepDriveNeo" target="_blank" rel="noopener">📦 GitHub KeepDriveNeo</a>
         <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest" target="_blank" rel="noopener">⬇️ Releases v3.2.3</a>
         <a href="#support" data-vi="☕ Ủng hộ &amp; Dịch vụ" data-en="☕ Support &amp; Service">☕ Ủng hộ &amp; Dịch vụ</a>
         <a href="privacy.html" data-vi="🔒 Chính sách bảo mật" data-en="🔒 Privacy Policy">🔒 Chính sách bảo mật</a>
+        <a href="https://sweepneo.cuongthethoi.com" target="_blank" rel="noopener">🧹 SweepNeo</a>
+        <a href="https://tickneo.cuongthethoi.com" target="_blank" rel="noopener">✅ TickNeo</a>
         <a href="https://github.com/cuongneo/KeepDriveNeo/issues" target="_blank" rel="noopener">💬 Báo lỗi / Góp ý</a>
       </div>
       <p>© 2026 KeepDriveNeo · Phát triển bởi <strong>NeoC</strong> (<a href="https://www.cuongthethoi.com">cuongthethoi.com</a>) · Sử dụng lõi <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> (MIT License)</p>
