@@ -664,23 +664,54 @@
     body[data-lang="en"] .lang-vi-only { display: none !important; }
     body[data-lang="vi"] .lang-en-only { display: none !important; }
 
-    /* NeoC Ecosystem */
+    /* NeoC Ecosystem & Support (matching SweepNeo) */
     .eco-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
     .eco-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 18px;
       padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .eco-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .eco-card:hover { border-color: rgba(56, 189, 248, 0.5); transform: translateY(-2px); }
     .eco-card.active {
-      border-color: rgba(59, 130, 246, 0.5);
-      background: linear-gradient(155deg, rgba(37, 99, 235, 0.14), rgba(16, 185, 129, 0.06));
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.08);
     }
     .eco-tag { font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.4px; }
-    .eco-card.active .eco-tag { color: var(--blue-bright); }
-    .eco-card h3 { font-size: 18px; font-weight: 800; margin: 6px 0 8px; }
-    .eco-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
-    .eco-card .btn { width: 100%; font-size: 13.5px; padding: 10px 14px; }
+    .eco-card.active .eco-tag { color: var(--cyan); }
+    .eco-card h3 { font-size: 18px; font-weight: 800; margin: 6px 0; }
+    .eco-card p { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+    .eco-card .btn { width: 100%; font-size: 13.5px; padding: 11px 16px; border-radius: 999px; }
+    .btn-eco-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 55%, #b45309 135%);
+      border: 1px solid rgba(245, 201, 107, 0.48);
+      color: #fff; font-weight: 700;
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .btn-eco-primary:hover { box-shadow: 0 0 40px rgba(56, 189, 248, 0.5), 0 0 20px rgba(245, 201, 107, 0.26); }
+    .btn-eco-glass {
+      background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border); color: var(--text);
+      backdrop-filter: blur(12px); border-radius: 999px; font-weight: 700;
+    }
+    .btn-eco-glass:hover { border-color: rgba(56, 189, 248, 0.5); color: #fff; }
+    .btn-eco-gold {
+      background: linear-gradient(135deg, #d97706, #f5c96b); color: #070b17;
+      border: none; border-radius: 999px; font-weight: 800;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.28);
+    }
+    .btn-eco-gold:hover { filter: brightness(1.06); color: #070b17; }
+    .eco-support-box {
+      margin-top: 26px;
+      background: linear-gradient(135deg, rgba(245, 201, 107, 0.1), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(245, 201, 107, 0.32);
+      border-radius: 20px; padding: 24px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.38);
+    }
+    .eco-support-box h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .eco-support-box p { font-size: 14px; color: var(--muted); max-width: 600px; }
+    .eco-support-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .eco-support-actions .btn { padding: 10px 18px; font-size: 13.5px; }
 
     /* Final CTA + Share */
     .cta-band {
@@ -695,10 +726,12 @@
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border); padding: 38px 0 88px; margin-top: 18px;
-      text-align: center; color: var(--muted); font-size: 14px;
+      border-top: 1px solid var(--border); padding: 34px 0 84px; margin-top: 18px;
+      text-align: center; color: var(--muted); font-size: 13.5px;
     }
-    footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 12px; }
+    footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-bottom: 12px; }
+    footer .links a { color: var(--cyan); font-weight: 600; }
+    footer .links a:hover { color: #fff; }
 
     /* Floating Smart Download Bar */
     .float-bar {
@@ -1284,62 +1317,35 @@
       </div>
     </section>
 
-    <!-- SUPPORT & SERVICE -->
-    <section id="support">
+    <!-- DONE-FOR-YOU MIGRATION SERVICE -->
+    <section id="service" style="padding-bottom: 24px;">
       <div class="container">
-        <div class="sec-head reveal">
-          <div class="sec-eyebrow" data-vi="ĐỒNG HÀNH &amp; HỖ TRỢ" data-en="SUPPORT &amp; DONE-FOR-YOU SERVICE">ĐỒNG HÀNH &amp; HỖ TRỢ</div>
-          <h2 data-vi="Ủng hộ dự án &amp; Dịch vụ chuyển dữ liệu hộ" data-en="Support the Project &amp; Migration Service">Ủng hộ dự án &amp; Dịch vụ chuyển dữ liệu hộ</h2>
-          <p data-vi="KeepDriveNeo luôn miễn phí cho cộng đồng. Nếu phần mềm giúp bạn tiết kiệm nhiều giờ làm việc — hoặc bạn cần hỗ trợ chuyển dữ liệu dung lượng lớn — kết nối ngay bên dưới." data-en="KeepDriveNeo is free for everyone. If it saves you hours of work — or you need hands-off large-scale Drive migration — reach out below.">
-            KeepDriveNeo luôn miễn phí cho cộng đồng. Nếu phần mềm giúp bạn tiết kiệm nhiều giờ làm việc — hoặc bạn cần hỗ trợ chuyển dữ liệu dung lượng lớn — kết nối ngay bên dưới.
-          </p>
-        </div>
-
-        <div class="grid-2">
-          <div class="support-card donate reveal">
-            <div>
-              <div class="support-badge" data-vi="☕ MỜI TÁC GIẢ LY CÀ PHÊ" data-en="☕ BUY THE AUTHOR A COFFEE">☕ MỜI TÁC GIẢ LY CÀ PHÊ</div>
-              <h3 data-vi="Ủng hộ phát triển KeepDriveNeo" data-en="Support KeepDriveNeo Development">Ủng hộ phát triển KeepDriveNeo</h3>
-              <p data-vi="Mọi sự ủng hộ của bạn giúp mình có thêm động lực duy trì cập nhật miễn phí, sửa lỗi nhanh và bổ sung tính năng mới cho cả Windows &amp; macOS." data-en="Your support helps keep KeepDriveNeo free, ad-free, and actively maintained with new features for both Windows &amp; macOS.">
-                Mọi sự ủng hộ của bạn giúp mình có thêm động lực duy trì cập nhật miễn phí, sửa lỗi nhanh và bổ sung tính năng mới cho cả Windows &amp; macOS.
-              </p>
-            </div>
-            <div class="support-actions">
-              <a class="btn btn-gold lang-vi-only" href="https://www.cuongthethoi.com/" target="_blank" rel="noopener">☕ Ủng hộ qua cuongthethoi.com (QR)</a>
-              <a class="btn btn-gold lang-en-only" href="https://buymeacoffee.com/cuongthethoi" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
-              <a class="btn btn-dark lang-vi-only" href="https://buymeacoffee.com/cuongthethoi" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
-              <a class="btn btn-dark" href="https://paypal.me/cuongneo" target="_blank" rel="noopener">💙 PayPal</a>
-            </div>
+        <div class="support-card service reveal">
+          <div>
+            <div class="support-badge" data-vi="🚀 DỊCH VỤ TRỌN GÓI 1TB – 20TB+" data-en="🚀 DONE-FOR-YOU MIGRATION (1TB – 20TB+)">🚀 DỊCH VỤ TRỌN GÓI 1TB – 20TB+</div>
+            <h3 data-vi="Cần chuyển / cứu dữ liệu Drive hộ?" data-en="Need Hands-Off Google Drive Migration?">Cần chuyển / cứu dữ liệu Drive hộ?</h3>
+            <p data-vi="Dành cho bạn bận rộn, Studio quay dựng, Nhiếp ảnh, Giáo viên hoặc tài khoản Drive trường học / Workspace sắp hết hạn cần dời dữ liệu an toàn." data-en="Ideal for busy creators, video studios, educators, or expiring Google Workspace / school accounts needing safe bulk transfer.">
+              Dành cho bạn bận rộn, Studio quay dựng, Nhiếp ảnh, Giáo viên hoặc tài khoản Drive trường học / Workspace sắp hết hạn cần dời dữ liệu an toàn.
+            </p>
+            <ul class="support-points">
+              <li data-vi="✅ Chuyển trọn bộ Drive ↔ Drive, Shared Drive, kiểm tra toàn vẹn MD5." data-en="✅ Full Drive ↔ Drive &amp; Shared Drive transfer with MD5 verification.">✅ Chuyển trọn bộ Drive ↔ Drive, Shared Drive, kiểm tra toàn vẹn MD5.</li>
+              <li data-vi="✅ Bảo mật tuyệt đối dữ liệu, báo cáo chi tiết từng file khi bàn giao." data-en="✅ Strict privacy with per-file completion report upon handover.">✅ Bảo mật tuyệt đối dữ liệu, báo cáo chi tiết từng file khi bàn giao.</li>
+            </ul>
           </div>
-
-          <div class="support-card service reveal">
-            <div>
-              <div class="support-badge" data-vi="🚀 DỊCH VỤ TRỌN GÓI 1TB – 20TB+" data-en="🚀 DONE-FOR-YOU MIGRATION (1TB – 20TB+)">🚀 DỊCH VỤ TRỌN GÓI 1TB – 20TB+</div>
-              <h3 data-vi="Cần chuyển / cứu dữ liệu Drive hộ?" data-en="Need Hands-Off Google Drive Migration?">Cần chuyển / cứu dữ liệu Drive hộ?</h3>
-              <p data-vi="Dành cho bạn bận rộn, Studio quay dựng, Nhiếp ảnh, Giáo viên hoặc tài khoản Drive trường học / Workspace sắp hết hạn cần dời dữ liệu an toàn." data-en="Ideal for busy creators, video studios, educators, or expiring Google Workspace / school accounts needing safe bulk transfer.">
-                Dành cho bạn bận rộn, Studio quay dựng, Nhiếp ảnh, Giáo viên hoặc tài khoản Drive trường học / Workspace sắp hết hạn cần dời dữ liệu an toàn.
-              </p>
-              <ul class="support-points">
-                <li data-vi="✅ Chuyển trọn bộ Drive ↔ Drive, Shared Drive, kiểm tra toàn vẹn MD5." data-en="✅ Full Drive ↔ Drive &amp; Shared Drive transfer with MD5 verification.">✅ Chuyển trọn bộ Drive ↔ Drive, Shared Drive, kiểm tra toàn vẹn MD5.</li>
-                <li data-vi="✅ Bảo mật tuyệt đối dữ liệu, báo cáo chi tiết từng file khi bàn giao." data-en="✅ Strict privacy with per-file completion report upon handover.">✅ Bảo mật tuyệt đối dữ liệu, báo cáo chi tiết từng file khi bàn giao.</li>
-              </ul>
-            </div>
-            <div class="support-actions">
-              <a class="btn btn-primary lang-vi-only" href="https://zalo.me/0968955518" target="_blank" rel="noopener">💬 Nhắn Zalo ngay</a>
-              <a class="btn btn-primary lang-en-only" href="mailto:neoc2568@gmail.com?subject=KeepDriveNeo%20-%20Cloud%20Migration%20Service">✉️ Email for a Quote</a>
-              <a class="btn btn-dark" href="https://m.me/trangvicazo" target="_blank" rel="noopener">💙 Messenger</a>
-              <a class="btn btn-dark lang-vi-only" href="mailto:neoc2568@gmail.com?subject=KeepDriveNeo%20-%20Dich%20vu%20chuyen%20du%20lieu%20Drive">✉️ Email</a>
-            </div>
+          <div class="support-actions">
+            <a class="btn btn-primary lang-vi-only" href="https://zalo.me/0968955518" target="_blank" rel="noopener">💬 Nhắn Zalo ngay</a>
+            <a class="btn btn-primary lang-en-only" href="mailto:neoc2568@gmail.com?subject=KeepDriveNeo%20-%20Cloud%20Migration%20Service">✉️ Email for a Quote</a>
+            <a class="btn btn-dark" href="https://m.me/trangvicazo" target="_blank" rel="noopener">💙 Messenger</a>
+            <a class="btn btn-dark lang-vi-only" href="mailto:neoc2568@gmail.com?subject=KeepDriveNeo%20-%20Dich%20vu%20chuyen%20du%20lieu%20Drive">✉️ Email</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- NEOC ECOSYSTEM -->
-    <section id="ecosystem" style="padding-top: 16px;">
+    <!-- NEOC ECOSYSTEM & SUPPORT (matching SweepNeo) -->
+    <section id="support" style="padding-top: 20px;">
       <div class="container">
-        <div class="sec-head reveal" style="margin-bottom: 30px;">
-          <div class="eyebrow" data-vi="HỆ SINH THÁI PHẦN MỀM NEOC" data-en="NEOC SOFTWARE ECOSYSTEM">HỆ SINH THÁI PHẦN MỀM NEOC</div>
+        <div class="sec-head reveal" style="margin-bottom: 28px;">
           <h2 data-vi="Hệ sinh thái phần mềm NeoC" data-en="NeoC Software Ecosystem">Hệ sinh thái phần mềm NeoC</h2>
           <p data-vi="Các công cụ thực chiến, gọn nhẹ, miễn phí &amp; 0 quảng cáo phục vụ công việc hằng ngày." data-en="Lightweight, practical, ad-free tools built for daily productivity.">
             Các công cụ thực chiến, gọn nhẹ, miễn phí &amp; 0 quảng cáo phục vụ công việc hằng ngày.
@@ -1354,17 +1360,17 @@
                 Quản lý &amp; chuyển dữ liệu Google Drive / Đa Cloud cục bộ trên lõi Rclone, chống mất điện, 0 tốn mạng.
               </p>
             </div>
-            <a href="#download" class="btn btn-primary" data-vi="⬇️ Tải KeepDriveNeo" data-en="⬇️ Download KeepDriveNeo">⬇️ Tải KeepDriveNeo</a>
+            <a href="#download" class="btn btn-eco-primary" data-vi="⬇️ Tải KeepDriveNeo ngay" data-en="⬇️ Download KeepDriveNeo">⬇️ Tải KeepDriveNeo ngay</a>
           </div>
           <div class="eco-card">
             <div>
-              <div class="eco-tag">Windows &amp; macOS</div>
+              <div class="eco-tag">Windows &amp; macOS · v1.1.0</div>
               <h3>🧹 SweepNeo</h3>
               <p data-vi="Dọn rác máy tính an toàn tuyệt đối, mặc định đẩy vào Thùng rác, kèm Chổi Nổi trong suốt 100%." data-en="Safe, ad-free disk cleaner that moves junk to Trash by default, with a transparent Floating Broom widget.">
                 Dọn rác máy tính an toàn tuyệt đối, mặc định đẩy vào Thùng rác, kèm Chổi Nổi trong suốt 100%.
               </p>
             </div>
-            <a href="https://sweepneo.cuongthethoi.com" target="_blank" rel="noopener" class="btn btn-dark" data-vi="Khám phá SweepNeo →" data-en="Explore SweepNeo →">Khám phá SweepNeo →</a>
+            <a href="https://sweepneo.cuongthethoi.com" target="_blank" rel="noopener" class="btn btn-eco-glass" data-vi="Khám phá SweepNeo →" data-en="Explore SweepNeo →">Khám phá SweepNeo →</a>
           </div>
           <div class="eco-card">
             <div>
@@ -1374,23 +1380,21 @@
                 Nhắc việc cho trợ lý AI (TickAI) &amp; Quản lý việc hằng ngày (TickDaily) đồng bộ 2 chiều Windows / macOS / iPhone.
               </p>
             </div>
-            <a href="https://tickneo.cuongthethoi.com" target="_blank" rel="noopener" class="btn btn-dark" data-vi="Khám phá TickNeo →" data-en="Explore TickNeo →">Khám phá TickNeo →</a>
+            <a href="https://tickneo.cuongthethoi.com" target="_blank" rel="noopener" class="btn btn-eco-glass" data-vi="Khám phá TickNeo →" data-en="Explore TickNeo →">Khám phá TickNeo →</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- FINAL CTA + SHARE -->
-    <section style="padding-top: 12px;">
-      <div class="container">
-        <div class="cta-band reveal">
-          <h2 data-vi="Sẵn sàng chuyển dữ liệu Cloud nhàn tênh?" data-en="Ready for Stress-Free Cloud Transfers?">Sẵn sàng chuyển dữ liệu Cloud nhàn tênh?</h2>
-          <p data-vi="Tải miễn phí KeepDriveNeo v3.2.3 ngay hôm nay — cài đặt trong 5 giây, không cần đăng ký tài khoản, không quảng cáo." data-en="Download KeepDriveNeo v3.2.3 free today — installs in 5 seconds, no account signup, no ads.">
-            Tải miễn phí KeepDriveNeo v3.2.3 ngay hôm nay — cài đặt trong 5 giây, không cần đăng ký tài khoản, không quảng cáo.
-          </p>
-          <div class="cta-actions">
-            <a class="btn btn-primary dl-btn" href="#download" data-vi="⬇️ Tải KeepDriveNeo v3.2.3 ngay" data-en="⬇️ Download KeepDriveNeo v3.2.3 Now">⬇️ Tải KeepDriveNeo v3.2.3 ngay</a>
-            <button class="btn btn-dark dl-btn" type="button" id="shareLinkBtn" data-vi="🔗 Chia sẻ link cho bạn bè" data-en="🔗 Copy Share Link">🔗 Chia sẻ link cho bạn bè</button>
+        <div class="eco-support-box reveal">
+          <div>
+            <h3 data-vi="☕ Ủng hộ tác giả (NeoC)" data-en="☕ Support the Creator (NeoC)">☕ Ủng hộ tác giả (NeoC)</h3>
+            <p data-vi="Mọi phần mềm trong hệ sinh thái đều miễn phí &amp; 0 quảng cáo. Nếu thấy hữu ích, bạn có thể mời NeoC một ly cà phê nhé!" data-en="Every tool in the NeoC ecosystem is free and ad-free. If KeepDriveNeo saves you time, consider buying NeoC a coffee!">
+              Mọi phần mềm trong hệ sinh thái đều miễn phí &amp; 0 quảng cáo. Nếu thấy hữu ích, bạn có thể mời NeoC một ly cà phê nhé!
+            </p>
+          </div>
+          <div class="eco-support-actions">
+            <a class="btn btn-eco-gold" href="https://bio.cuongthethoi.com" target="_blank" rel="noopener" data-vi="☕ QR Ủng hộ (Bio NeoC)" data-en="☕ Donate QR (Bio NeoC)">☕ QR Ủng hộ (Bio NeoC)</a>
+            <a class="btn btn-eco-glass" href="https://buymeacoffee.com/cuongthethoi" target="_blank" rel="noopener">Buy Me a Coffee</a>
+            <a class="btn btn-eco-glass" href="https://paypal.me/cuongneo" target="_blank" rel="noopener">PayPal</a>
           </div>
         </div>
       </div>
@@ -1400,17 +1404,15 @@
   <footer>
     <div class="container">
       <div class="links">
-        <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener">🌐 Blog Cường ThếThôi</a>
+        <a href="https://www.cuongthethoi.com" target="_blank" rel="noopener">🌐 cuongthethoi.com</a>
         <a href="https://bio.cuongthethoi.com" target="_blank" rel="noopener">🔗 Bio NeoC</a>
-        <a href="https://github.com/cuongneo/KeepDriveNeo" target="_blank" rel="noopener">📦 GitHub KeepDriveNeo</a>
-        <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest" target="_blank" rel="noopener">⬇️ Releases v3.2.3</a>
-        <a href="#support" data-vi="☕ Ủng hộ &amp; Dịch vụ" data-en="☕ Support &amp; Service">☕ Ủng hộ &amp; Dịch vụ</a>
         <a href="privacy.html" data-vi="🔒 Chính sách bảo mật" data-en="🔒 Privacy Policy">🔒 Chính sách bảo mật</a>
         <a href="https://sweepneo.cuongthethoi.com" target="_blank" rel="noopener">🧹 SweepNeo</a>
         <a href="https://tickneo.cuongthethoi.com" target="_blank" rel="noopener">✅ TickNeo</a>
-        <a href="https://github.com/cuongneo/KeepDriveNeo/issues" target="_blank" rel="noopener">💬 Báo lỗi / Góp ý</a>
+        <a href="https://github.com/cuongneo/KeepDriveNeo" target="_blank" rel="noopener">⬇️ GitHub</a>
+        <a href="https://github.com/cuongneo/KeepDriveNeo/issues" target="_blank" rel="noopener" data-vi="💬 Góp ý &amp; Báo lỗi" data-en="💬 Feedback &amp; Issues">💬 Góp ý &amp; Báo lỗi</a>
       </div>
-      <p>© 2026 KeepDriveNeo · Phát triển bởi <strong>NeoC</strong> (<a href="https://www.cuongthethoi.com">cuongthethoi.com</a>) · Sử dụng lõi <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> (MIT License)</p>
+      <p><strong>KeepDriveNeo</strong> · Phát triển bởi <strong>NeoC</strong> · © 2026 cuongthethoi.com · Lõi <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> (MIT)</p>
     </div>
   </footer>
 
@@ -1592,20 +1594,22 @@
 
     // Share link button
     const shareBtn = document.getElementById("shareLinkBtn");
-    shareBtn.addEventListener("click", async () => {
-      const url = "https://keepdriveneo.cuongthethoi.com/";
-      try {
-        if (navigator.share) {
-          await navigator.share({ title: document.title, url });
-        } else {
-          await navigator.clipboard.writeText(url);
-          shareBtn.textContent = lang === "en" ? "✅ Link copied!" : "✅ Đã sao chép link!";
-          setTimeout(() => {
-            shareBtn.textContent = shareBtn.getAttribute(lang === "en" ? "data-en" : "data-vi");
-          }, 2200);
-        }
-      } catch (_) {}
-    });
+    if (shareBtn) {
+      shareBtn.addEventListener("click", async () => {
+        const url = "https://keepdriveneo.cuongthethoi.com/";
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: document.title, url });
+          } else {
+            await navigator.clipboard.writeText(url);
+            shareBtn.textContent = lang === "en" ? "✅ Link copied!" : "✅ Đã sao chép link!";
+            setTimeout(() => {
+              shareBtn.textContent = shareBtn.getAttribute(lang === "en" ? "data-en" : "data-vi");
+            }, 2200);
+          }
+        } catch (_) {}
+      });
+    }
 
     // Reading progress, back-to-top & floating download bar
     const progressBar = document.getElementById("progressBar");
