@@ -40,7 +40,7 @@
     </div>
 
     <h1>Privacy &amp; Security Policy / Chính sách Quyền riêng tư &amp; Bảo mật</h1>
-    <div class="meta">Last updated / Cập nhật lần cuối: December 21, 2026 · Contact: <a href="mailto:keepdriveneo@gmail.com">keepdriveneo@gmail.com</a></div>
+    <div class="meta">Last updated / Cập nhật lần cuối: December 23, 2026 · Contact: <a href="mailto:keepdriveneo@gmail.com">keepdriveneo@gmail.com</a></div>
 
     <h2>1. Local-First Architecture (100% On-Device)</h2>
     <p><strong>KeepDriveNeo</strong> is a desktop cloud-transfer and virtual-drive utility for Windows and macOS built on top of open-source <a href="https://rclone.org" target="_blank" rel="noopener">rclone</a> (MIT License). All file transfers, virtual drive mounts, OAuth tokens, and transfer logs run <strong>100% locally on your own computer</strong>.</p>
@@ -59,7 +59,8 @@
 
     <h2>3. Built-in Local Security Controls</h2>
     <ul>
-      <li><strong>Isolated Local API:</strong> The internal UI server binds exclusively to <code>127.0.0.1</code> on a random ephemeral port, protected by a per-session 256-bit <code>HttpOnly; SameSite=Strict</code> token, strict <code>Host</code>/<code>Origin</code> verification, and anti-cross-site protections.</li>
+      <li><strong>Isolated Local API:</strong> The internal UI server binds exclusively to <code>127.0.0.1</code> on a random ephemeral port, protected by a true one-time launch token, a per-session 256-bit <code>HttpOnly; SameSite=Strict</code> token, strict <code>Host</code>/<code>Origin</code> verification, Content-Security-Policy, and anti-cross-site protections.</li>
+      <li><strong>Owner-Only Local Storage Permissions:</strong> Sensitive local configuration files (<code>rclone.conf</code> and <code>drivekeeper.db</code>) are automatically locked to the current OS account via Windows ACL (<code>icacls</code>) and macOS POSIX (<code>0700</code>/<code>0600</code>) permissions.</li>
       <li><strong>Backend PIN Lock:</strong> When App PIN Lock is enabled, the PIN is hashed with <code>PBKDF2-SHA256</code> (100,000 iterations), brute-force attempts are rate-limited, and all local data APIs remain locked until unlocked.</li>
       <li><strong>Encrypted Backups &amp; Cloud Vault:</strong> Configuration backups (<code>.kdnbackup</code>) are encrypted locally with <code>PBKDF2-SHA256</code> + authenticated encryption (HMAC-SHA256). Encrypted Cloud Vaults use standard <code>rclone crypt</code>.</li>
       <li><strong>Sandboxed File Preview:</strong> Quick file previews enforce <code>Content-Security-Policy: sandbox</code> and <code>X-Content-Type-Options: nosniff</code> so untrusted cloud files cannot execute scripts.</li>
@@ -73,7 +74,7 @@
     <h2>Tiếng Việt — Tóm tắt Chính sách Quyền riêng tư &amp; Bảo mật</h2>
     <ul>
       <li><strong>Chạy 100% cục bộ trên lõi mã nguồn mở <code>rclone</code>:</strong> KeepDriveNeo không có máy chủ trung gian, không theo dõi (telemetry), không thu thập file, tên thư mục hay mật khẩu tài khoản Google Drive / Microsoft OneDrive của bạn.</li>
-      <li><strong>Lưu trữ token an toàn ngay trên máy:</strong> Mã xác thực OAuth chỉ lưu trong máy cá nhân với quyền đọc/ghi siết riêng chủ tài khoản và kết nối trực tiếp tới máy chủ chính thức của Google / Microsoft.</li>
+      <li><strong>Lưu trữ token an toàn ngay trên máy:</strong> Mã xác thực OAuth chỉ lưu trong máy cá nhân với quyền đọc/ghi siết riêng chủ tài khoản trên cả <strong>Windows (ACL / <code>icacls</code>)</strong> lẫn <strong>macOS (<code>0700</code>/<code>0600</code>)</strong> và kết nối trực tiếp tới máy chủ chính thức của Google / Microsoft.</li>
       <li><strong>Bảo vệ nhiều lớp ngay trong ứng dụng:</strong> Cổng nội bộ <code>127.0.0.1</code> ngẫu nhiên kèm mã phiên <code>HttpOnly + SameSite=Strict</code> chống truy cập trái phép từ trình duyệt; Khóa mã PIN chặn ngay từ tầng API kèm chống dò mật khẩu; Xem nhanh file chạy trong hộp cát (<code>CSP sandbox</code>); Sao lưu cấu hình <code>.kdnbackup</code> mã hóa bằng mật khẩu riêng.</li>
       <li><strong>Toàn quyền kiểm soát:</strong> Bạn có thể gỡ tài khoản ngay trong phần mềm hoặc thu hồi quyền bất cứ lúc nào tại <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Bảo mật Google</a> hoặc <a href="https://account.live.com/consent/Manage" target="_blank" rel="noopener">Quyền ứng dụng Microsoft</a>.</li>
       <li><strong>Liên hệ &amp; báo cáo bảo mật:</strong> <a href="mailto:keepdriveneo@gmail.com">keepdriveneo@gmail.com</a> · Website: <a href="https://keepdriveneo.cuongthethoi.com/">keepdriveneo.cuongthethoi.com</a>.</li>

@@ -13,7 +13,7 @@
     <a href="https://github.com/cuongneo/KeepDriveNeo/releases">
       <img src="https://img.shields.io/github/downloads/cuongneo/KeepDriveNeo/total?label=Downloads&color=16a34a&style=for-the-badge&v=330" alt="Total Downloads" />
     </a>
-    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.1/KeepDriveNeo_Setup_v3.3.1.exe">
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.2/KeepDriveNeo_Setup_v3.3.2.exe">
       <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0284c7?style=for-the-badge&logo=windows" alt="Download Windows 10/11" />
     </a>
     <a href="https://keepdriveneo.cuongthethoi.com/#download">
@@ -32,15 +32,15 @@
 
   <h3>
     <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest">
-      ⬇️ TẢI XUỐNG / DOWNLOAD KEEPDRIVENEO v3.3.1 (WINDOWS &amp; MACOS)
+      ⬇️ TẢI XUỐNG / DOWNLOAD KEEPDRIVENEO v3.3.2 (WINDOWS &amp; MACOS)
     </a>
   </h3>
   <p>
-    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.1/KeepDriveNeo_Setup_v3.3.1.exe"><strong>💻 Windows 10/11 (.exe)</strong></a>
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.2/KeepDriveNeo_Setup_v3.3.2.exe"><strong>💻 Windows 10/11 (.exe)</strong></a>
     &nbsp;•&nbsp;
-    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.1/KeepDriveNeo_v3.3.1_macOS_AppleSilicon.dmg"><strong>🍎 macOS Apple Silicon M1–M4 (.dmg)</strong></a>
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.2/KeepDriveNeo_v3.3.2_macOS_AppleSilicon.dmg"><strong>🍎 macOS Apple Silicon M1–M4 (.dmg)</strong></a>
     &nbsp;•&nbsp;
-    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.1/KeepDriveNeo_v3.3.1_macOS_Intel.dmg"><strong>🍎 macOS Intel (.dmg)</strong></a>
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.2/KeepDriveNeo_v3.3.2_macOS_Intel.dmg"><strong>🍎 macOS Intel (.dmg)</strong></a>
   </p>
   <p><sub>Miễn phí (Free) • Cài đặt 1 chạm (1-Click Setup) • Không quảng cáo (No Ads) • Chuyển ngôn ngữ 🇻🇳 VI / 🇬🇧 EN ngay trên ứng dụng</sub></p>
 
@@ -52,7 +52,7 @@
 ## Tổng quan tính năng • Feature Overview
 
 <div align="center">
-  <img src="images/overview_landing.png?v=5" alt="KeepDriveNeo Feature Overview" width="100%" />
+  <img src="images/overview_landing.png?v=6" alt="KeepDriveNeo Feature Overview" width="100%" />
 </div>
 
 ---
@@ -65,17 +65,17 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 | Tính năng nổi bật | Chi tiết |
 | :--- | :--- |
 | **🔒 Lõi mã nguồn mở Rclone uy tín — 100% Cục bộ** | Toàn bộ kết nối và truyền tải chạy trực tiếp trên lõi **[rclone](https://rclone.org/)** (mã nguồn mở MIT hàng đầu thế giới). Tài khoản và dữ liệu chỉ nằm trên máy bạn, kết nối thẳng tới Cloud — **không qua máy chủ trung gian, yên tâm tuyệt đối không lo lộ lọt thông tin**. |
-| **🌐 Song ngữ Việt / Anh 100% hoàn thiện (Mới v3.3.1)** | Nút **`🇻🇳 VI / 🇬🇧 EN`** ngay trên thanh tiêu đề, chuyển toàn bộ 100% giao diện, modal, công cụ Pro và hộp thoại tức thì không cần khởi động lại app. |
+| **🌐 Song ngữ Việt / Anh 100% hoàn thiện (Mới v3.3.2)** | Nút **`🇻🇳 VI / 🇬🇧 EN`** ngay trên thanh tiêu đề, chuyển toàn bộ 100% giao diện, modal, công cụ Pro và hộp thoại tức thì không cần khởi động lại app. |
 | **🛡️ Chống mất tác vụ khi mất điện** | Toàn bộ hàng đợi và trạng thái **từng file** được lưu tức thì vào cơ sở dữ liệu nội bộ (SQLite WAL). Mở lại máy bấm **Tiếp tục tất cả** chạy tiếp ngay chỗ dở dang. |
 | **⚡ Tải nối tiếp từng khối (Byte-level Resume)** | File dung lượng lớn (vài chục GB) bị rớt mạng ở 85% sẽ nối tiếp từ 85%, không phải tải lại từ 0%. |
 | **☁️ Chuyển Drive ↔ Drive 0 tốn mạng** | Hỗ trợ chuyển trực tiếp giữa hai máy chủ Google (**Server-Side Copy**), không đi qua đường truyền mạng nhà bạn. |
 | **⏳ Tự nhận hạn mức 750GB/ngày** | Tự động tạm dừng thông minh khi chạm mốc 750GB/ngày của Google, đếm ngược và tự chạy tiếp sau 24 giờ. |
-| **💽 Gắn Cloud thành ổ đĩa ảo chuẩn RaiDrive (Mới v3.3.1)** | Biến Google Drive / OneDrive / Kho mã hóa thành ổ đĩa `Z:\`, `Y:\` trong Explorer/Finder với bộ nhớ đệm **VFS Full** mượt mà (giới hạn 1–10 GB an toàn ổ C:), **Tự gắn khi mở app (Auto-Mount)**, chế độ **Chỉ đọc (Read-only)** và nút **Cài WinFsp 1 chạm**. |
+| **💽 Gắn Cloud thành ổ đĩa ảo chuẩn RaiDrive (Mới v3.3.2)** | Biến Google Drive / OneDrive / Kho mã hóa thành ổ đĩa `Z:\`, `Y:\` trong Explorer/Finder với bộ nhớ đệm **VFS Full** mượt mà (giới hạn 1–10 GB an toàn ổ C:), **Tự gắn khi mở app (Auto-Mount)**, chế độ **Chỉ đọc (Read-only)** và nút **Cài WinFsp 1 chạm**. |
 | **🧰 Đa Cloud & Bộ Công cụ Pro** | Google Drive, Shared Drive, OneDrive, Dropbox, MEGA, WebDAV, SFTP, Két mã hóa AES-256 (Crypt), So sánh 2 bên, Đồng bộ 2 chiều, Tìm file trùng, Kiểm tra MD5, Đặt lịch, Tắt máy khi xong, Báo về Telegram/Discord, Khóa mã PIN. |
 
 ### So sánh nhanh KeepDriveNeo vs Air Explorer, RaiDrive & MultCloud
 
-| Tiêu chí | ✨ KeepDriveNeo v3.3.1 (Free) | Air Explorer (Free) | RaiDrive (Free) | MultCloud (Free) |
+| Tiêu chí | ✨ KeepDriveNeo v3.3.2 (Free) | Air Explorer (Free) | RaiDrive (Free) | MultCloud (Free) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Thế mạnh chính** | **2 trong 1:** Chuyển nặng 2 cửa sổ + Gắn ổ đĩa ảo `Z:\` | Chuyển file 2 cửa sổ | Gắn Cloud thành ổ đĩa ảo | Chuyển trên trình duyệt web |
 | **Gắn ổ đĩa ảo `Z:\`, `Y:\`** | **✓ Có sẵn** (VFS Full, Tự gắn, Chỉ đọc, Win & Mac) | Không | Có (nhiều Cloud chỉ cho đọc) | Không |
@@ -84,7 +84,7 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 | **Bảo mật & Chi phí** | **✓ Lõi Rclone cục bộ 100%, Miễn phí, 0 quảng cáo** | Đóng, khóa Pro | Đóng, có quảng cáo | Qua máy chủ bên thứ 3 |
 
 ### Cài đặt nhanh (Windows & macOS)
-- **💻 Windows 10 / 11:** Tải `KeepDriveNeo_Setup_v3.3.1.exe` tại **[Releases](https://github.com/cuongneo/KeepDriveNeo/releases/latest)** và mở cài đặt (nếu Windows SmartScreen hiện bảng xanh *"Windows protected your PC"*, bấm **More info** → **Run anyway**).
+- **💻 Windows 10 / 11:** Tải `KeepDriveNeo_Setup_v3.3.2.exe` tại **[Releases](https://github.com/cuongneo/KeepDriveNeo/releases/latest)** và mở cài đặt (nếu Windows SmartScreen hiện bảng xanh *"Windows protected your PC"*, bấm **More info** → **Run anyway**).
 - **🍎 macOS (Chip M1–M4 & Intel):** Tải đúng bản `.dmg` cho máy Mac, mở kéo `KeepDriveNeo` vào **Applications**. Nếu macOS báo nhà phát triển chưa xác định, mở Terminal chạy 1 dòng `xattr -cr /Applications/KeepDriveNeo.app` rồi mở bình thường.
 - **⚡ Mẹo chuyển Drive ↔ Drive 0 tốn mạng:** Chia sẻ (Share) thư mục nguồn từ Drive A sang email Drive B với quyền **Người xem (Viewer)** — KeepDriveNeo sẽ tự động chạy trên máy chủ Google (`⚡ Máy chủ Google (0 tốn mạng)`).
 
@@ -96,16 +96,16 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 Tired of losing your entire transfer queue when Windows crashes or loses power mid-transfer? **KeepDriveNeo** is a modern, free Windows alternative to Air Explorer built on top of `rclone v1.76.1`:
 
 - **🔒 Trusted Open-Source Rclone Core (100% Local, Zero Leakage):** All connections and transfers run directly on **[rclone](https://rclone.org/)** (MIT License) locally on your machine — zero middleman servers, so your cloud credentials and files stay strictly private.
-- **🌐 100% Bilingual UI (Complete in v3.3.1):** Switch every screen, modal, Pro tool, toast, and dialog between **Vietnamese (`🇻🇳 VI`)** and **English (`🇬🇧 EN`)** in 1 click directly from the top bar.
+- **🌐 100% Bilingual UI (Complete in v3.3.2):** Switch every screen, modal, Pro tool, toast, and dialog between **Vietnamese (`🇻🇳 VI`)** and **English (`🇬🇧 EN`)** in 1 click directly from the top bar.
 - **🛡️ Crash-Proof Per-File Persistence (SQLite WAL):** Every file's progress is saved immediately. Reopen the app after a power outage and click **Resume All** to continue right where it stopped.
 - **⚡ Byte-Level Resumable Transfers:** Resume huge files (10GB–100GB+) across network drops without restarting from 0%.
 - **☁️ Zero-Bandwidth Google Server-Side Copy:** Share the source folder from Drive A to Drive B as *Viewer* and transfer directly between Google servers without using your local bandwidth.
 - **⏳ Smart 750GB/Day Quota Handling:** Automatically detects Google's daily upload limit, pauses safely, and auto-resumes after 24 hours.
-- **💽 RaiDrive-Style Virtual Drive Mount (New in v3.3.1):** Mount Google Drive, OneDrive, or Encrypted Vaults as local `Z:\` / `Y:\` drives (Windows via 1-click WinFsp, macOS via built-in `nfsmount`) with smooth **VFS Full Cache** (safe 1–10GB cap), **Auto-Mount on startup**, and **Read-only mode**.
+- **💽 RaiDrive-Style Virtual Drive Mount (New in v3.3.2):** Mount Google Drive, OneDrive, or Encrypted Vaults as local `Z:\` / `Y:\` drives (Windows via 1-click WinFsp, macOS via built-in `nfsmount`) with smooth **VFS Full Cache** (safe 1–10GB cap), **Auto-Mount on startup**, and **Read-only mode**.
 - **🧰 Multi-Cloud & Built-in Pro Tools:** Supports Google Drive, Shared Drives, OneDrive, Dropbox, MEGA, WebDAV, SFTP, and AES-256 Crypt vaults — plus Two-Way Sync, MD5 Verify, Duplicate Finder, TreeSize Folder Analyzer, Auto-Watch Hot Folders, Quick Preview (`Space`), PIN Lock, and Telegram/Discord notifications.
 
 ### Quick Install (Windows & macOS)
-- **💻 Windows 10 / 11 (64-bit):** Download `KeepDriveNeo_Setup_v3.3.1.exe` from **[Latest Release](https://github.com/cuongneo/KeepDriveNeo/releases/latest)**. If Windows SmartScreen appears, click **More info** → **Run anyway**.
+- **💻 Windows 10 / 11 (64-bit):** Download `KeepDriveNeo_Setup_v3.3.2.exe` from **[Latest Release](https://github.com/cuongneo/KeepDriveNeo/releases/latest)**. If Windows SmartScreen appears, click **More info** → **Run anyway**.
 - **🍎 macOS (Apple Silicon & Intel):** Download the matching `.dmg`, drag `KeepDriveNeo` into **Applications**. If macOS Gatekeeper blocks unsigned apps, run `xattr -cr /Applications/KeepDriveNeo.app` in Terminal once.
 - **🌐 Switch to English:** Click **`🇻🇳 VI`** in the top-right corner to switch the entire UI to **`🇬🇧 EN`** instantly.
 
@@ -114,16 +114,16 @@ Tired of losing your entire transfer queue when Windows crashes or loses power m
 ## Hình ảnh giao diện • Screenshots
 
 ### 1. Giao diện chính 2 cửa sổ (Dark Mode) • Dual-Pane Explorer & Smart Queue
-<img src="images/01_main_dual_pane.png?v=5" alt="Dual-Pane Explorer" width="100%" />
+<img src="images/01_main_dual_pane.png?v=6" alt="Dual-Pane Explorer" width="100%" />
 
 ### 2. Phục hồi sau mất điện & Thống kê 750GB/ngày • Crash Recovery & 750GB Analytics
-<img src="images/02_recovery_stats.png?v=5" alt="Recovery and Analytics" width="100%" />
+<img src="images/02_recovery_stats.png?v=6" alt="Recovery and Analytics" width="100%" />
 
 ### 3. Bảng điều khiển Đa Cloud & Công cụ Pro • Multi-Cloud Dashboard & Pro Tools
-<img src="images/03_multicloud_pro.png?v=5" alt="Multi-Cloud Dashboard" width="100%" />
+<img src="images/03_multicloud_pro.png?v=6" alt="Multi-Cloud Dashboard" width="100%" />
 
 ### 4. Chế độ Sáng, Menu chuột phải & Xem nhanh • Light Mode & Quick Preview
-<img src="images/04_light_mode_preview.png?v=5" alt="Light Mode and Quick Preview" width="100%" />
+<img src="images/04_light_mode_preview.png?v=6" alt="Light Mode and Quick Preview" width="100%" />
 
 ---
 
