@@ -138,8 +138,8 @@ Tired of losing your entire transfer queue when Windows crashes or loses power m
 ## Hệ sinh thái phần mềm NeoC • NeoC Software Ecosystem
 
 - ☁️ **[KeepDriveNeo v3.3.8](https://keepdriveneo.cuongthethoi.com)** — Quản lý & chuyển dữ liệu Google Drive / Đa Cloud cục bộ trên lõi Rclone, chống mất điện, 0 tốn mạng, miễn phí 100% trọn đời.
-- 🧹 **[SweepNeo](https://sweepneo.cuongthethoi.com)** — Dọn dẹp rác máy tính an toàn cho Windows & macOS, mặc định chuyển vào Thùng rác.
-- ✅ **[TickNeo](https://tickneo.cuongthethoi.com)** — Nhắc việc AI (`TickAI`) & Quản lý việc hằng ngày (`TickDaily`) đồng bộ Windows / macOS / iPhone.
+- 🧹 **[SweepNeo v1.2.3](https://sweepneo.cuongthethoi.com)** — Dọn dẹp rác máy tính an toàn cho Windows & macOS, bộ cài Inno Setup 6 sạch diệt virus, mặc định chuyển vào Thùng rác.
+- ✅ **[TickNeo v2.3.3](https://tickneo.cuongthethoi.com)** — Nhắc việc AI (`TickAI`) & Quản lý việc hằng ngày (`TickDaily`) đồng bộ Windows / macOS / iPhone PWA.
 - 🖼️ **[FrameNeo v2.1.0](https://frameneo.cuongthethoi.com)** — Biến điện thoại Android cũ (5.0+) & iPhone/iPad (PWA) thành Khung ảnh số Google Photos tương lai, ghép 2–3 ảnh dọc, Lịch iCloud, Âm lịch VN & Remote 4G.
 - 🔗 **[Bio & Hệ thống kênh NeoC](https://bio.cuongthethoi.com)** · 🌐 **[cuongthethoi.com](https://www.cuongthethoi.com)**
 
