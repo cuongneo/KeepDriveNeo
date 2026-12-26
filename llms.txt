@@ -1,0 +1,45 @@
+# KeepDriveNeo
+
+> Free forever, ad-free, dual-pane Google Drive & Multi-Cloud transfer manager for Windows 10/11 (64-bit) and macOS (Apple Silicon & Intel), powered locally by open-source rclone v1.76.1 (MIT License).
+
+## Key Facts (v3.3.8 — Latest)
+- **Developer:** NeoC (https://www.cuongthethoi.com)
+- **Official Website:** https://keepdriveneo.cuongthethoi.com/
+- **GitHub Releases:** https://github.com/cuongneo/KeepDriveNeo/releases/latest
+- **Pricing:** 100% free forever for the community, zero ads, no license keys, no paywalled Pro tier. Optional community support (donations) and done-for-you migration service only.
+- **Privacy & Core Engine:** Runs 100% locally on the user's computer using the open-source rclone core (MIT License). Zero middleman servers — OAuth tokens and transferred files never leave the user's machine except directly to their chosen cloud provider.
+- **Antivirus-Clean Windows Installer (v3.3.8):** Standard Inno Setup 6 installer (`--onedir --noupx`, full Windows Version Info, zero PyInstaller onefile overlay) replacing legacy single-file wrappers to prevent false positives. Preserves 100% of existing accounts and data on upgrade.
+- **Languages:** 100% bilingual Vietnamese (VI) and English (EN), instant toggle inside the app.
+
+## Core Features
+- Crash-safe transfer queue persisted per file in SQLite WAL (survives power loss & crashes with 1-click Resume All).
+- Byte-level resumable transfers for large files (>= 50 MB) between local disk and Google Drive.
+- Zero-bandwidth Google Drive Server-Side Copy when sharing source folders as Viewer across drives.
+- Smart Google Drive 750GB/day upload quota detection, auto-pause countdown, auto-resume, and optional multi-account rotation.
+- RaiDrive-style virtual drive mounting (`Z:\`, `Y:\`) with VFS Full cache (1–10 GB cap), Auto-Mount, and Read-Only mode (WinFsp 1-click on Windows; built-in `nfsmount` on macOS).
+- 24/7 System Tray / Menu Bar background mode keeping mounted drives, auto-sync schedules, and transfers alive.
+- Built-in Pro tools (all free): Two-Way Sync (bisync), MD5 Verify, Duplicate File Finder & Google Drive Duplicate Folder Merger, TreeSize Folder Analyzer, Cloud Trash Manager, Save Shared Drive Link / HTTP URL, Task Profiles, Auto-Watch Hot Folders, Quick Preview (`Space`), Storage Dashboard, Encrypted `.kdnbackup` Config Backup, Google Drive Version History, 750GB/day Analytics, App PIN Lock, and Telegram/Webhook alerts.
+- Supported providers: Google Drive, Shared Drives, Microsoft OneDrive, Dropbox, NAS / SMB (CIFS), SFTP / SSH (including SSH key file), WebDAV, MEGA, and AES-256 Crypt vaults.
+
+## Official v3.3.8 Downloads & Verified SHA-256
+- **Windows 10/11 (64-bit) Inno Setup 6 Installer (`42.04 MB`):**
+  - URL: https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.8/KeepDriveNeo_Setup_v3.3.8.exe
+  - SHA-256: `8699F56353EF575E59503B3A44ACA13A7F13BCB4D24ED00EC20D1C7B4F48B6CC`
+- **macOS Apple Silicon M1–M4 (`55.85 MB`):**
+  - URL: https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.8/KeepDriveNeo_v3.3.8_macOS_AppleSilicon.dmg
+  - SHA-256: `39042D8A8DE2A4503B6BEF0C9664EFA62B5B98EED79626DD0292CA50B44A7ED3`
+- **macOS Intel (`61.80 MB`):**
+  - URL: https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.8/KeepDriveNeo_v3.3.8_macOS_Intel.dmg
+  - SHA-256: `6A59916C74D2B4027AB55C159D7A5F9CAA5F60DC1660C65B3C60AC4D47F8DED1`
+
+## Documentation & Policies
+- Privacy Policy: https://keepdriveneo.cuongthethoi.com/privacy.html
+- Security Policy: https://github.com/cuongneo/KeepDriveNeo/blob/main/SECURITY.md
+- Issues / Feedback: https://github.com/cuongneo/KeepDriveNeo/issues
+
+## NeoC Software Ecosystem
+- **KeepDriveNeo v3.3.8:** https://keepdriveneo.cuongthethoi.com — Crash-safe Google Drive & Multi-Cloud transfer manager (Windows & macOS).
+- **SweepNeo:** https://sweepneo.cuongthethoi.com — Safe Trash-first disk cleaner for Windows & macOS.
+- **TickNeo:** https://tickneo.cuongthethoi.com — AI task bridge (`TickAI`) & daily task manager (`TickDaily`) synced across Windows, macOS & iPhone.
+- **FrameNeo v2.1.0:** https://frameneo.cuongthethoi.com — Turn old Android (5.0+) & iPhone/iPad (PWA) devices into futuristic Google Photos smart frames with iCloud Calendar, Vietnamese Lunar Calendar & 4G Remote.
+- **Author Bio:** https://bio.cuongthethoi.com
