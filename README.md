@@ -13,7 +13,7 @@
     <a href="https://github.com/cuongneo/KeepDriveNeo/releases">
       <img src="https://img.shields.io/github/downloads/cuongneo/KeepDriveNeo/total?label=Downloads&color=16a34a&style=for-the-badge&v=330" alt="Total Downloads" />
     </a>
-    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.9/KeepDriveNeo_Setup_v3.3.9.exe">
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.10/KeepDriveNeo_Setup_v3.3.10.exe">
       <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20(64--bit)-0284c7?style=for-the-badge&logo=windows" alt="Download Windows 10/11" />
     </a>
     <a href="https://keepdriveneo.cuongthethoi.com/#download">
@@ -32,15 +32,15 @@
 
   <h3>
     <a href="https://github.com/cuongneo/KeepDriveNeo/releases/latest">
-      ⬇️ TẢI XUỐNG / DOWNLOAD KEEPDRIVENEO v3.3.9 (WINDOWS &amp; MACOS)
+      ⬇️ TẢI XUỐNG / DOWNLOAD KEEPDRIVENEO v3.3.10 (WINDOWS &amp; MACOS)
     </a>
   </h3>
   <p>
-    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.9/KeepDriveNeo_Setup_v3.3.9.exe"><strong>💻 Windows 10/11 (.exe)</strong></a>
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.10/KeepDriveNeo_Setup_v3.3.10.exe"><strong>💻 Windows 10/11 (.exe)</strong></a>
     &nbsp;•&nbsp;
-    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.9/KeepDriveNeo_v3.3.9_macOS_AppleSilicon.dmg"><strong>🍎 macOS Apple Silicon M1–M4 (.dmg)</strong></a>
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.10/KeepDriveNeo_v3.3.10_macOS_AppleSilicon.dmg"><strong>🍎 macOS Apple Silicon M1–M4 (.dmg)</strong></a>
     &nbsp;•&nbsp;
-    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.9/KeepDriveNeo_v3.3.9_macOS_Intel.dmg"><strong>🍎 macOS Intel (.dmg)</strong></a>
+    <a href="https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.10/KeepDriveNeo_v3.3.10_macOS_Intel.dmg"><strong>🍎 macOS Intel (.dmg)</strong></a>
   </p>
   <p><sub>Miễn phí (Free) • Cài đặt 1 chạm (1-Click Setup) • Không quảng cáo (No Ads) • Chuyển ngôn ngữ 🇻🇳 VI / 🇬🇧 EN ngay trên ứng dụng</sub></p>
 
@@ -52,7 +52,7 @@
 ## Tổng quan tính năng • Feature Overview
 
 <div align="center">
-  <img src="images/overview_landing.png?v=12" alt="KeepDriveNeo Feature Overview" width="100%" />
+  <img src="images/overview_landing.png?v=13" alt="KeepDriveNeo Feature Overview" width="100%" />
 </div>
 
 ---
@@ -70,7 +70,7 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 | **⚡ Tải nối tiếp từng khối (Byte-level Resume)** | File dung lượng lớn (vài chục GB) bị rớt mạng ở 85% sẽ nối tiếp từ 85%, không phải tải lại từ 0%. |
 | **☁️ Chuyển Drive ↔ Drive 0 tốn mạng** | Hỗ trợ chuyển trực tiếp giữa hai máy chủ Google (**Server-Side Copy**), không đi qua đường truyền mạng nhà bạn. |
 | **⏳ Tự nhận hạn mức 750GB/ngày** | Tự động tạm dừng thông minh khi chạm mốc 750GB/ngày của Google, đếm ngược và tự chạy tiếp sau 24 giờ. |
-| **🎨 Tùy chọn Giao diện Gương Kính 3 màu (Mới v3.3.9)** | Giữ nguyên giao diện Chuẩn (Mặc định) gọn nhẹ, bổ sung nút **`🎨 Giao diện ▾`** chuyển 1 chạm sang **Gương Tím Xanh / Gương Nâu Đất / Gương Vàng Gold** (kết hợp Sáng/Tối, tự lưu lựa chọn). |
+| **🎨 Tùy chọn Giao diện Gương Kính 3 màu (Mới v3.3.10)** | Giữ nguyên giao diện Chuẩn (Mặc định) gọn nhẹ, bổ sung nút **`🎨 Giao diện ▾`** chuyển 1 chạm sang **Gương Tím Xanh / Gương Nâu Đất / Gương Vàng Gold** (kết hợp Sáng/Tối, tự lưu lựa chọn). |
 | **🍎 Tối ưu toàn diện macOS Apple Silicon & Intel (v3.3.6)** | Sửa chuẩn đường dẫn POSIX (Breadcrumb, Đổi tên, Tạo thư mục, duyệt `/`), mở lại cửa sổ khi bấm Dock & thoát sạch bằng `Cmd+Q`/Dock Quit, chống treo pipe ổ đĩa ảo `nfsmount` + ngắt ổ sạch bằng `diskutil`, `LaunchAgents` chuẩn XML chống App Translocation, và ký ad-hoc `codesign --deep` chuẩn Apple. |
 | **🔔 Chạy ẩn khay hệ thống 24/7 (Windows & macOS)** | Bấm `X` tự thu nhỏ gọn xuống khay hệ thống (Windows System Tray / macOS Menu Bar), **giữ nguyên 100% ổ đĩa ảo, lịch chạy tự động và tác vụ đang chạy**. Hỗ trợ **Khởi động ẩn cùng máy tính**, hỏi nhanh khi chọn nhầm thư mục đích, và **SSH Key cho VPS Linux (SFTP)**. |
 | **📁 Chống nhân thư mục & Gộp thư mục trùng** | Tự động tạo cây thư mục đích tuần tự trước khi chạy đa luồng vào Google Drive (chấm dứt hoàn toàn lỗi nhân 2–3 thư mục trùng tên), kèm nút **📁 Gộp thư mục trùng** giúp gom an toàn toàn bộ thư mục trùng trên Google Drive về 1 thư mục duy nhất không mất file. |
@@ -80,7 +80,7 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 
 ### So sánh nhanh KeepDriveNeo vs Air Explorer, RaiDrive & MultCloud
 
-| Tiêu chí | ✨ KeepDriveNeo v3.3.9 (Free) | Air Explorer (Free) | RaiDrive (Free) | MultCloud (Free) |
+| Tiêu chí | ✨ KeepDriveNeo v3.3.10 (Free) | Air Explorer (Free) | RaiDrive (Free) | MultCloud (Free) |
 | :--- | :--- | :--- | :--- | :--- |
 | **Thế mạnh chính** | **2 trong 1:** Chuyển nặng 2 cửa sổ + Gắn ổ đĩa ảo `Z:\` | Chuyển file 2 cửa sổ | Gắn Cloud thành ổ đĩa ảo | Chuyển trên trình duyệt web |
 | **Gắn ổ đĩa ảo `Z:\`, `Y:\`** | **✓ Có sẵn** (VFS Full, Tự gắn, Chỉ đọc, Win & Mac) | Không | Có (nhiều Cloud chỉ cho đọc) | Không |
@@ -88,16 +88,16 @@ Nếu bạn từng khó chịu khi đang chuyển hàng chục nghìn file hoặ
 | **Mất điện / rớt mạng** | **✓ Lưu từng file (SQLite WAL), bấm chạy tiếp** | Mất sạch hàng đợi | Dễ treo / dò lại từ đầu | Giới hạn dung lượng Free |
 | **Bảo mật & Chi phí** | **✓ Lõi Rclone cục bộ 100%, Miễn phí, 0 quảng cáo** | Đóng, khóa Pro | Đóng, có quảng cáo | Qua máy chủ bên thứ 3 |
 
-### Cài đặt nhanh & Mã kiểm tra toàn vẹn SHA-256 (v3.3.9)
-- **💻 Windows 10 / 11:** Tải `KeepDriveNeo_Setup_v3.3.9.exe` (42.05 MB, chuẩn **Inno Setup 6** sạch cảnh báo diệt virus) tại **[Releases](https://github.com/cuongneo/KeepDriveNeo/releases/latest)** và mở cài đặt (nếu Windows SmartScreen hiện bảng xanh *"Windows protected your PC"*, bấm **More info** → **Run anyway**).
+### Cài đặt nhanh & Mã kiểm tra toàn vẹn SHA-256 (v3.3.10)
+- **💻 Windows 10 / 11:** Tải `KeepDriveNeo_Setup_v3.3.10.exe` (42.05 MB, chuẩn **Inno Setup 6** sạch cảnh báo diệt virus) tại **[Releases](https://github.com/cuongneo/KeepDriveNeo/releases/latest)** và mở cài đặt (nếu Windows SmartScreen hiện bảng xanh *"Windows protected your PC"*, bấm **More info** → **Run anyway**).
 - **🍎 macOS (Chip M1–M4 & Intel):** Tải đúng bản `.dmg` cho máy Mac, mở kéo `KeepDriveNeo` vào **Applications**. Nếu macOS báo nhà phát triển chưa xác định, mở Terminal chạy 1 dòng `xattr -cr /Applications/KeepDriveNeo.app` rồi mở bình thường.
 - **⚡ Mẹo chuyển Drive ↔ Drive 0 tốn mạng:** Chia sẻ (Share) thư mục nguồn từ Drive A sang email Drive B với quyền **Người xem (Viewer)** — KeepDriveNeo sẽ tự động chạy trên máy chủ Google (`⚡ Máy chủ Google (0 tốn mạng)`).
 
 | File cài đặt | Dung lượng | SHA-256 |
 | :--- | :---: | :--- |
-| `KeepDriveNeo_Setup_v3.3.9.exe` | `42.05 MB` | `DA2CBDA971087EFE7CA5FDD99BDCB5F3C56060B79F71FEED8445FA7553E54C71` |
-| `KeepDriveNeo_v3.3.9_macOS_AppleSilicon.dmg` | `55.13 MB` | `1042853FCFEDB78772724D50800587E83746BBCE34A72B01C74B5B9E4F442AE7` |
-| `KeepDriveNeo_v3.3.9_macOS_Intel.dmg` | `61.82 MB` | `938F6A7466FA6610428F19E6893FE384297722989F3818D7B211679BA6C62916` |
+| `KeepDriveNeo_Setup_v3.3.10.exe` | `42.05 MB` | `DA2CBDA971087EFE7CA5FDD99BDCB5F3C56060B79F71FEED8445FA7553E54C71` |
+| `KeepDriveNeo_v3.3.10_macOS_AppleSilicon.dmg` | `55.13 MB` | `1042853FCFEDB78772724D50800587E83746BBCE34A72B01C74B5B9E4F442AE7` |
+| `KeepDriveNeo_v3.3.10_macOS_Intel.dmg` | `61.82 MB` | `938F6A7466FA6610428F19E6893FE384297722989F3818D7B211679BA6C62916` |
 
 ---
 
@@ -112,7 +112,7 @@ Tired of losing your entire transfer queue when Windows crashes or loses power m
 - **⚡ Byte-Level Resumable Transfers:** Resume huge files (10GB–100GB+) across network drops without restarting from 0%.
 - **☁️ Zero-Bandwidth Google Server-Side Copy:** Share the source folder from Drive A to Drive B as *Viewer* and transfer directly between Google servers without using your local bandwidth.
 - **⏳ Smart 750GB/Day Quota Handling:** Automatically detects Google's daily upload limit, pauses safely, and auto-resumes after 24 hours.
-- **🎨 Optional Liquid Glass UI — 3 Palettes (New in v3.3.9):** Keeps the lightweight Classic theme by default and adds a **`🎨 Theme ▾`** switcher on the top bar with **Liquid Violet**, **Earth Brown Glass**, and **Luxury Gold Glass** palettes (paired with Light/Dark mode).
+- **🎨 Optional Liquid Glass UI — 3 Palettes (New in v3.3.10):** Keeps the lightweight Classic theme by default and adds a **`🎨 Theme ▾`** switcher on the top bar with **Liquid Violet**, **Earth Brown Glass**, and **Luxury Gold Glass** palettes (paired with Light/Dark mode).
 - **🍎 Full macOS Apple Silicon & Intel Overhaul (v3.3.6):** Fixed POSIX breadcrumbs/rename/mkdir and `/` browsing, native Dock reopen & clean `Cmd+Q`/Dock Quit unmount, deadlock-free `nfsmount` + `diskutil` clean unmount, App-Translocation-safe XML `LaunchAgents`, and verified deep ad-hoc `codesign`.
 - **🔔 24/7 System Tray Background Mode (Windows & macOS):** Closing the window (`X`) minimizes cleanly to the Windows System Tray / macOS Menu Bar while keeping all **virtual drives, auto-sync schedules, and active transfers alive**. Includes **Start Minimized at OS Startup**, smart destination folder confirmation, and **SSH Key support for Linux VPS (SFTP)**.
 - **📁 Zero Duplicate Folders on Google Drive + 1-Click Folder Merger:** Pre-creates destination directory trees sequentially before launching parallel workers (eliminating Google Drive duplicate-folder race conditions), plus a **Merge Duplicate Folders** tool to safely consolidate duplicate Drive folders without losing a single file.
@@ -121,7 +121,7 @@ Tired of losing your entire transfer queue when Windows crashes or loses power m
 - **🧰 Multi-Cloud & Built-in Pro Tools:** Supports Google Drive, Shared Drives, OneDrive, Dropbox, NAS (SMB), MEGA, WebDAV, SFTP, and AES-256 Crypt vaults — plus Two-Way Sync, MD5 Verify, Duplicate Finder, TreeSize Folder Analyzer, Auto-Watch Hot Folders, Quick Preview (`Space`), PIN Lock, and Telegram/Discord notifications.
 
 ### Quick Install (Windows & macOS)
-- **💻 Windows 10 / 11 (64-bit):** Download `KeepDriveNeo_Setup_v3.3.9.exe` from **[Latest Release](https://github.com/cuongneo/KeepDriveNeo/releases/latest)**. If Windows SmartScreen appears, click **More info** → **Run anyway**.
+- **💻 Windows 10 / 11 (64-bit):** Download `KeepDriveNeo_Setup_v3.3.10.exe` from **[Latest Release](https://github.com/cuongneo/KeepDriveNeo/releases/latest)**. If Windows SmartScreen appears, click **More info** → **Run anyway**.
 - **🍎 macOS (Apple Silicon & Intel):** Download the matching `.dmg`, drag `KeepDriveNeo` into **Applications**. If macOS Gatekeeper blocks unsigned apps, run `xattr -cr /Applications/KeepDriveNeo.app` in Terminal once.
 - **🌐 Switch to English:** Click **`🇻🇳 VI`** in the top-right corner to switch the entire UI to **`🇬🇧 EN`** instantly.
 
@@ -130,22 +130,22 @@ Tired of losing your entire transfer queue when Windows crashes or loses power m
 ## Hình ảnh giao diện • Screenshots
 
 ### 1. Giao diện chính 2 cửa sổ (Dark Mode) • Dual-Pane Explorer & Smart Queue
-<img src="images/01_main_dual_pane.png?v=12" alt="Dual-Pane Explorer" width="100%" />
+<img src="images/01_main_dual_pane.png?v=13" alt="Dual-Pane Explorer" width="100%" />
 
 ### 2. Phục hồi sau mất điện & Thống kê 750GB/ngày • Crash Recovery & 750GB Analytics
-<img src="images/02_recovery_stats.png?v=12" alt="Recovery and Analytics" width="100%" />
+<img src="images/02_recovery_stats.png?v=13" alt="Recovery and Analytics" width="100%" />
 
 ### 3. Bảng điều khiển Đa Cloud & Công cụ Pro • Multi-Cloud Dashboard & Pro Tools
-<img src="images/03_multicloud_pro.png?v=12" alt="Multi-Cloud Dashboard" width="100%" />
+<img src="images/03_multicloud_pro.png?v=13" alt="Multi-Cloud Dashboard" width="100%" />
 
 ### 4. Chế độ Sáng, Menu chuột phải & Xem nhanh • Light Mode & Quick Preview
-<img src="images/04_light_mode_preview.png?v=12" alt="Light Mode and Quick Preview" width="100%" />
+<img src="images/04_light_mode_preview.png?v=13" alt="Light Mode and Quick Preview" width="100%" />
 
 ---
 
 ## Hệ sinh thái phần mềm NeoC • NeoC Software Ecosystem
 
-- ☁️ **[KeepDriveNeo v3.3.9](https://keepdriveneo.cuongthethoi.com)** — Quản lý & chuyển dữ liệu Google Drive / Đa Cloud cục bộ trên lõi Rclone, chống mất điện, 0 tốn mạng, miễn phí 100% trọn đời.
+- ☁️ **[KeepDriveNeo v3.3.10](https://keepdriveneo.cuongthethoi.com)** — Quản lý & chuyển dữ liệu Google Drive / Đa Cloud cục bộ trên lõi Rclone, chống mất điện, 0 tốn mạng, miễn phí 100% trọn đời.
 - 🧹 **[SweepNeo v1.2.3](https://sweepneo.cuongthethoi.com)** — Dọn dẹp rác máy tính an toàn cho Windows & macOS, bộ cài Inno Setup 6 sạch diệt virus, mặc định chuyển vào Thùng rác.
 - ✅ **[TickNeo v2.3.3](https://tickneo.cuongthethoi.com)** — Nhắc việc AI (`TickAI`) & Quản lý việc hằng ngày (`TickDaily`) đồng bộ Windows / macOS / iPhone PWA.
 - 🖼️ **[FrameNeo v2.1.0](https://frameneo.cuongthethoi.com)** — Biến điện thoại Android cũ (5.0+) &amp; iPhone/iPad (PWA) thành Khung ảnh số Google Photos tương lai, ghép 2–3 ảnh dọc, Lịch iCloud, Âm lịch VN &amp; Remote 4G.
