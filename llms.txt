@@ -2,14 +2,14 @@
 
 > Free forever, ad-free, dual-pane Google Drive & Multi-Cloud transfer manager for Windows 10/11 (64-bit) and macOS (Apple Silicon & Intel), powered locally by open-source rclone v1.76.1 (MIT License).
 
-## Key Facts (v3.3.9 — Latest)
+## Key Facts (v3.3.10 — Latest)
 - **Developer:** NeoC (https://www.cuongthethoi.com)
 - **Official Website:** https://keepdriveneo.cuongthethoi.com/
 - **GitHub Releases:** https://github.com/cuongneo/KeepDriveNeo/releases/latest
 - **Pricing:** 100% free forever for the community, zero ads, no license keys, no paywalled Pro tier. Optional community support (donations) and done-for-you migration service only.
 - **Privacy & Core Engine:** Runs 100% locally on the user's computer using the open-source rclone core (MIT License). Zero middleman servers — OAuth tokens and transferred files never leave the user's machine except directly to their chosen cloud provider.
-- **Antivirus-Clean Windows Installer (v3.3.9):** Standard Inno Setup 6 installer (`--onedir --noupx`, full Windows Version Info, zero PyInstaller onefile overlay) replacing legacy single-file wrappers to prevent false positives. Preserves 100% of existing accounts and data on upgrade.
-- **UI Themes (New in v3.3.9):** Lightweight Classic default UI plus optional Liquid Glass interface with 3 curated palettes (Liquid Violet, Earth Brown Glass, Luxury Gold Glass), paired with Light/Dark mode and instant persistence.
+- **Antivirus-Clean Windows Installer (v3.3.10):** Standard Inno Setup 6 installer (`--onedir --noupx`, full Windows Version Info, zero PyInstaller onefile overlay) replacing legacy single-file wrappers to prevent false positives. Preserves 100% of existing accounts and data on upgrade.
+- **UI Themes (New in v3.3.10):** Lightweight Classic default UI plus optional Liquid Glass interface with 3 curated palettes (Liquid Violet, Earth Brown Glass, Luxury Gold Glass), paired with Light/Dark mode and instant persistence.
 - **Languages:** 100% bilingual Vietnamese (VI) and English (EN), instant toggle inside the app.
 
 ## Core Features
@@ -22,16 +22,16 @@
 - Built-in Pro tools (all free): Two-Way Sync (bisync), MD5 Verify, Duplicate File Finder & Google Drive Duplicate Folder Merger, TreeSize Folder Analyzer, Cloud Trash Manager, Save Shared Drive Link / HTTP URL, Task Profiles, Auto-Watch Hot Folders, Quick Preview (`Space`), Storage Dashboard, Encrypted `.kdnbackup` Config Backup, Google Drive Version History, 750GB/day Analytics, App PIN Lock, and Telegram/Webhook alerts.
 - Supported providers: Google Drive, Shared Drives, Microsoft OneDrive, Dropbox, NAS / SMB (CIFS), SFTP / SSH (including SSH key file), WebDAV, MEGA, and AES-256 Crypt vaults.
 
-## Official v3.3.9 Downloads & Verified SHA-256
+## Official v3.3.10 Downloads & Verified SHA-256
 - **Windows 10/11 (64-bit) Inno Setup 6 Installer (`42.05 MB`):**
-  - URL: https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.9/KeepDriveNeo_Setup_v3.3.9.exe
-  - SHA-256: `DA2CBDA971087EFE7CA5FDD99BDCB5F3C56060B79F71FEED8445FA7553E54C71`
+  - URL: https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.10/KeepDriveNeo_Setup_v3.3.10.exe
+  - SHA-256: `5554CBD50172FD1D8F7EAD62C0B96D31DEA956F96C0BF5C84B2BB628E8A18053`
 - **macOS Apple Silicon M1–M4 (`55.13 MB`):**
-  - URL: https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.9/KeepDriveNeo_v3.3.9_macOS_AppleSilicon.dmg
-  - SHA-256: `1042853FCFEDB78772724D50800587E83746BBCE34A72B01C74B5B9E4F442AE7`
+  - URL: https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.10/KeepDriveNeo_v3.3.10_macOS_AppleSilicon.dmg
+  - SHA-256: `C91BCC3A2B828A9BEBCFEDFF6DCD778104439FCDD5B11D2431DE882956D9712C`
 - **macOS Intel (`61.82 MB`):**
-  - URL: https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.9/KeepDriveNeo_v3.3.9_macOS_Intel.dmg
-  - SHA-256: `938F6A7466FA6610428F19E6893FE384297722989F3818D7B211679BA6C62916`
+  - URL: https://github.com/cuongneo/KeepDriveNeo/releases/download/v3.3.10/KeepDriveNeo_v3.3.10_macOS_Intel.dmg
+  - SHA-256: `9F7C4A82D50E66F7241C2DA7ADC7BBE6ACCB3FA9CA3F18C35DFB92FDB520D0AB`
 
 ## Documentation & Policies
 - Privacy Policy: https://keepdriveneo.cuongthethoi.com/privacy.html
@@ -39,7 +39,7 @@
 - Issues / Feedback: https://github.com/cuongneo/KeepDriveNeo/issues
 
 ## NeoC Software Ecosystem
-- **KeepDriveNeo v3.3.9:** https://keepdriveneo.cuongthethoi.com — Crash-safe Google Drive & Multi-Cloud transfer manager (Windows & macOS).
+- **KeepDriveNeo v3.3.10:** https://keepdriveneo.cuongthethoi.com — Crash-safe Google Drive & Multi-Cloud transfer manager (Windows & macOS).
 - **SweepNeo v1.2.3:** https://sweepneo.cuongthethoi.com — Safe Trash-first disk cleaner for Windows & macOS (Inno Setup 6 clean installer).
 - **TickNeo v2.3.3:** https://tickneo.cuongthethoi.com — AI task bridge (`TickAI`) & daily task manager (`TickDaily`) synced across Windows, macOS & iPhone PWA.
 - **FrameNeo v2.1.0:** https://frameneo.cuongthethoi.com — Turn old Android (5.0+) & iPhone/iPad (PWA) devices into futuristic Google Photos smart frames with iCloud Calendar, Vietnamese Lunar Calendar & 4G Remote.
