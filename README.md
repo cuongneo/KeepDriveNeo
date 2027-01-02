@@ -147,7 +147,7 @@ Tired of losing your entire transfer queue when Windows crashes or loses power m
 
 - ☁️ **[KeepDriveNeo v3.3.10](https://keepdriveneo.cuongthethoi.com)** — Quản lý & chuyển dữ liệu Google Drive / Đa Cloud cục bộ trên lõi Rclone, chống mất điện, 0 tốn mạng, miễn phí 100% trọn đời.
 - 🧹 **[SweepNeo v1.2.3](https://sweepneo.cuongthethoi.com)** — Dọn dẹp rác máy tính an toàn cho Windows & macOS, bộ cài Inno Setup 6 sạch diệt virus, mặc định chuyển vào Thùng rác.
-- ✅ **[TickNeo v2.3.3](https://tickneo.cuongthethoi.com)** — Nhắc việc AI (`TickAI`) & Quản lý việc hằng ngày (`TickDaily`) đồng bộ Windows / macOS / iPhone PWA.
+- ✅ **[TickNeo v2.4.1](https://tickneo.cuongthethoi.com)** — Nhắc việc AI (`TickAI`) & Quản lý việc hằng ngày (`TickDaily`) đồng bộ Windows / macOS / iPhone PWA.
 - 🖼️ **[FrameNeo v2.1.0](https://frameneo.cuongthethoi.com)** — Biến điện thoại Android cũ (5.0+) &amp; iPhone/iPad (PWA) thành Khung ảnh số Google Photos tương lai, ghép 2–3 ảnh dọc, Lịch iCloud, Âm lịch VN &amp; Remote 4G.
 - 🛡️ **[ScreenShield Neo v1.0.0](https://screenshield.cuongthethoi.com)** — Tiện ích Chrome &amp; Edge tự động làm mờ số dư, email, API key, chat trong 10ms khi chia sẻ màn hình (100% Offline, Free &amp; $9 Lifetime Pro). / *100% Offline Chrome &amp; Edge extension that auto-blurs balances, emails, API keys &amp; chats during screen sharing.*
 - 🧾 **[Sổ Thuế HKD — TaxNeo v1.0.0](https://sothue.cuongthethoi.com)** — Web-App PWA 100% Offline tính thuế Hộ kinh doanh 2026–2027, đọc sao kê 9 ngân hàng &amp; sàn TMĐT, xuất sổ S1a/S2a-HKD (Free &amp; 199k Lifetime Pro). / *100% Offline Local-First PWA for Vietnam Household Business tax 2026–2027, bank/e-commerce CSV reconciliation &amp; ledger export.*
